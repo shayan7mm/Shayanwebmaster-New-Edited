@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
-@section('content')
-
+@section('meta')
 <title>{{ $service->title }} | شایان وبمستر</title>
 
 <meta name="description"
@@ -10,9 +9,7 @@
 <meta name="keywords"
       content="{{ $service->title }}, خدمات دیجیتال, طراحی سایت, سئو, هوش مصنوعی">
 
-<meta name="robots" content="index,follow">
 
-<link rel="canonical" href="{{ url()->current() }}">
 
 <meta property="og:title" content="{{ $service->title }}">
 <meta property="og:description"
@@ -23,14 +20,32 @@
       content="{{ url()->current() }}">
 
 <script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@type":"Service",
- "name":"{{ $service->title }}",
- "description":"{{ strip_tags($service->description) }}",
- "image":"{{ asset('img/'.$service->image) }}"
-}
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        [
+            '@type' => 'Service',
+            'name' => $service->title,
+            'description' => \Illuminate\Support\Str::limit(strip_tags($service->description), 300),
+            'image' => asset('img/' . $service->image),
+            'url' => url()->current(),
+            'provider' => ['@id' => url('/') . '#organization'],
+            'areaServed' => 'IR',
+        ],
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'خانه', 'item' => url('/')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'خدمات', 'item' => route('services.all')],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $service->title, 'item' => url()->current()],
+            ],
+        ],
+    ],
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
 </script>
+@endsection
+
+@section('content')
 
 <section class="service-hero-section">
 

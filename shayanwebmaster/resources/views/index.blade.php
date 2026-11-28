@@ -1,4 +1,6 @@
 @extends('layouts.app')
+@section('title', 'شایان وب مستر | طراحی سایت، سئو و دیجیتال مارکتینگ')
+@section('description', 'طراحی سایت اختصاصی، سئو، طراحی لوگو، اتصال به هوش مصنوعی و دیجیتال مارکتینگ با شایان وب مستر. مشاوره رایگان و اجرای اصولی پروژه.')
 @section('content')
 
 <section class="swm-neural-hero">
@@ -58,7 +60,7 @@
         inset 0 0 35px rgba(0,255,255,.03);
 }
 
-.swm-circle h1{
+.swm-circle .swm-title{
     margin:0;
     color:#7dd3fc;
     letter-spacing:5px;
@@ -66,7 +68,7 @@
     font-weight:700;
 }
 
-.swm-circle h2{
+.swm-circle .swm-subtitle{
     margin:8px 0;
     font-size:42px;
     line-height:1;
@@ -203,7 +205,7 @@
         height:210px;
     }
 
-    .swm-circle h2{
+    .swm-circle .swm-subtitle{
         font-size:34px;
     }
 }
@@ -234,12 +236,12 @@
         padding:15px;
     }
 
-    .swm-circle h1{
+    .swm-circle .swm-title{
         font-size:11px;
         letter-spacing:2px;
     }
 
-    .swm-circle h2{
+    .swm-circle .swm-subtitle{
         font-size:24px;
         margin:6px 0;
     }
@@ -273,8 +275,8 @@
     <div class="swm-bg-glow"></div>
 
     <div class="swm-circle">
-        <h1>AI STARTUP</h1>
-        <h2>خطرناکه!</h2>
+        <p class="swm-title">AI STARTUP</p>
+        <p class="swm-subtitle">خطرناکه!</p>
         <div class="swm-tagline">مراقب ماتریکس باش</div>
         <div class="swm-divider"></div>
         <div class="swm-badge">• طراحی مدرن • شیک • خاص •</div>
@@ -359,7 +361,7 @@
                 </div>
                 
                 <h1 class="hero-title">
-                     <span class="gradient-text-1">شایان وب مستر
+                     <span class="gradient-text-1">شایان وب مستر</span>
                 </h1>
                 
                 <p class="hero-subtitle">

@@ -1,7 +1,7 @@
 @extends('layouts.app')
+@section('robots', 'noindex, follow')
 
 @section('content')
-<link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/fonts.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/vendor/aos/aos.css') }}">
@@ -238,7 +238,6 @@
     <meta property="og:title" content="همکاری با ما | کسب درآمد بدون مهارت | شایان وب مستر">
     <meta property="og:description" content="با ما همکاری کنید و بدون مهارت کسب درآمد داشته باشید">
     <meta property="og:type" content="website">
-    <meta name="robots" content="index, follow">
 @endsection
 
 <section  class="coworking-section">

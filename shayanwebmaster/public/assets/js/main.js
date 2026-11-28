@@ -171,37 +171,11 @@
     }
 
     /*----------------------------------------------
-      7. Theme Toggle (Dark/Light Mode)
+      7. Theme (Dark only)
     ----------------------------------------------*/
-    const themeToggle = document.getElementById('themeToggle');
-    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-    
-    // بارگذاری تم ذخیره شده
-    const currentTheme = localStorage.getItem('theme') || 
-                        (prefersDarkScheme.matches ? 'dark' : 'light');
-    
-    document.documentElement.setAttribute('data-theme', currentTheme);
-    
-    if (themeToggle) {
-        // تنظیم آیکون اولیه
-        updateThemeIcon(currentTheme);
-        
-        themeToggle.addEventListener('click', () => {
-            const theme = document.documentElement.getAttribute('data-theme');
-            const newTheme = theme === 'dark' ? 'light' : 'dark';
-            
-            document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateThemeIcon(newTheme);
-        });
-    }
-    
-    function updateThemeIcon(theme) {
-        const icon = themeToggle.querySelector('i');
-        if (icon) {
-            icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-        }
-    }
+    // سایت فقط تم دارک دارد؛ تنظیم قدیمی تم لایت پاک می‌شود
+    document.documentElement.setAttribute('data-theme', 'dark');
+    try { localStorage.removeItem('theme'); } catch (e) {}
 
     /*----------------------------------------------
       8. Smooth Scroll for Anchor Links

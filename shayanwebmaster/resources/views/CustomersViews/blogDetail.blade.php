@@ -2,19 +2,6 @@
 
 @section('content')
 <!-- CSS here -->
-<link rel="stylesheet" href="{{ asset('css/animate.min.css') }}">
-<link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
-<link rel="stylesheet" href="{{ asset('css/font-awesome-pro.min.css') }}">
-<link rel="stylesheet" href="{{ asset('css/flaticon_gerold.css') }}">
-<link rel="stylesheet" href="{{ asset('css/nice-select.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backToTop.css') }}">
-<link rel="stylesheet" href="{{ asset('css/owl.carousel.min.css') }}">
-<link rel="stylesheet" href="{{ asset('css/swiper.min.css') }}">
-<link rel="stylesheet" href="{{ asset('css/odometer-theme-default.css') }}">
-<link rel="stylesheet" href="{{ asset('css/magnific-popup.css') }}">
-<link rel="stylesheet" href="{{ asset('css/main.css') }}">
-<link rel="stylesheet" href="{{ asset('css/light-mode.css') }}">
-<link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
 
 <style>
 /* Blog Single Page Styles */
@@ -620,15 +607,57 @@
 }
 </style>
 
+@php
+    $seoTitle = $post->meta_title ?: $post->title;
+    $seoDesc = $post->meta_description ?: \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/u', ' ', strip_tags($post->content))), 160);
+    $seoImage = $post->featured_image ? asset('img/' . $post->featured_image) : asset('img/favicon.png');
+@endphp
+@if(!$post->is_published)
+    @section('robots', 'noindex, nofollow')
+@endif
 @section('meta')
-<title>{{ $post->meta_title }}</title>
-<meta name="description" content="{{ $post->meta_description }}">
-<meta name="keywords" content="{{ $post->focus_keyword }},{{ $post->tags }}">
-<link rel="canonical" href="{{ url()->current() }}">
-<meta property="og:title" content="{{ $post->meta_title }}">
-<meta property="og:description" content="{{ $post->meta_description }}">
+<title>{{ $seoTitle }} | شایان وب مستر</title>
+<meta name="description" content="{{ $seoDesc }}">
+<meta property="og:title" content="{{ $seoTitle }}">
+<meta property="og:description" content="{{ $seoDesc }}">
 <meta property="og:type" content="article">
+<meta property="og:url" content="{{ url()->current() }}">
+<meta property="og:image" content="{{ $seoImage }}">
+@if($post->published_at)
+<meta property="article:published_time" content="{{ \Carbon\Carbon::parse($post->published_at)->toIso8601String() }}">
+@endif
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $seoTitle }}">
+<meta name="twitter:description" content="{{ $seoDesc }}">
+<meta name="twitter:image" content="{{ $seoImage }}">
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        [
+            '@type' => 'BlogPosting',
+            'headline' => \Illuminate\Support\Str::limit($post->title, 110, ''),
+            'description' => $seoDesc,
+            'image' => $seoImage,
+            'datePublished' => $post->published_at ? \Carbon\Carbon::parse($post->published_at)->toIso8601String() : optional($post->created_at)->toIso8601String(),
+            'dateModified' => optional($post->updated_at)->toIso8601String(),
+            'author' => ['@type' => 'Person', 'name' => 'شایان مرادی'],
+            'publisher' => ['@id' => url('/') . '#organization'],
+            'mainEntityOfPage' => url()->current(),
+            'inLanguage' => 'fa-IR',
+            'keywords' => $post->tags,
+        ],
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'خانه', 'item' => url('/')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'مقالات', 'item' => route('blog')],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $post->title, 'item' => url()->current()],
+            ],
+        ],
+    ],
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+</script>
 @endsection
 
 <div class="reading-progress" id="readingProgress"></div>

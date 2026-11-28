@@ -2,19 +2,6 @@
 
 @section('content')
 <!-- CSS here -->
-<link rel="stylesheet" href="{{ asset('css/animate.min.css') }}">
-<link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
-<link rel="stylesheet" href="{{ asset('css/font-awesome-pro.min.css') }}">
-<link rel="stylesheet" href="{{ asset('css/flaticon_gerold.css') }}">
-<link rel="stylesheet" href="{{ asset('css/nice-select.css') }}">
-<link rel="stylesheet" href="{{ asset('css/backToTop.css') }}">
-<link rel="stylesheet" href="{{ asset('css/owl.carousel.min.css') }}">
-<link rel="stylesheet" href="{{ asset('css/swiper.min.css') }}">
-<link rel="stylesheet" href="{{ asset('css/odometer-theme-default.css') }}">
-<link rel="stylesheet" href="{{ asset('css/magnific-popup.css') }}">
-<link rel="stylesheet" href="{{ asset('css/main.css') }}">
-<link rel="stylesheet" href="{{ asset('css/light-mode.css') }}">
-<link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
 
 <style>
 /* Blog Tag Page Styles - Neon Theme */
@@ -246,7 +233,6 @@
 <meta name="description" content="لیست تمام مقالات و پست‌های مرتبط با برچسب {{ $tag }} در شایان وب مستر. آخرین مطالب و آموزش‌های تخصصی برنامه‌نویسی و دیجیتال مارکتینگ">
 <meta name="keywords" content="{{ $tag }}, وبلاگ, مقالات, آموزش, برنامه نویسی, دیجیتال مارکتینگ">
 <meta name="author" content="شایان مرادی">
-<link rel="canonical" href="{{ url()->current() }}">
 <meta property="og:title" content="وبلاگ‌ها - {{ $tag }} | شایان وب مستر">
 <meta property="og:description" content="مطالب مرتبط با برچسب {{ $tag }} در شایان وب مستر">
 <meta property="og:type" content="website">

@@ -1,7 +1,9 @@
 @extends('layouts.app')
+@section('title', 'ثبت سفارش طراحی سایت و سئو | شایان وب مستر')
+@section('description', 'ثبت سفارش آنلاین طراحی سایت، سئو، طراحی لوگو، گرافیک و مدیریت اینستاگرام در شایان وب مستر.')
+@section('robots', 'noindex, follow')
 
 @section('content')
-<link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/fonts.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/vendor/aos/aos.css') }}">

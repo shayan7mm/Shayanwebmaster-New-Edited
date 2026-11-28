@@ -1,45 +1,46 @@
 @extends('layouts.app')
 
-@section('content')
-
+@section('meta')
 <!-- ==================== SEO META TAGS ==================== -->
 <title>{{ $nemone->name ?? $nemone->title }} | جزئیات نمونه کار شایان وبمستر</title>
 
-<meta name="description" content="{{ strip_tags(substr($nemone->describtion ?? $nemone->title ?? '', 0, 160)) }}">
+<meta name="description" content="{{ \Illuminate\Support\Str::limit(strip_tags($nemone->describtion ?? $nemone->title ?? ''), 160) }}">
 
 <meta name="keywords" content="نمونه کار, {{ $nemone->name ?? $nemone->title }}, طراحی سایت, شایان وبمستر">
 
 <meta name="author" content="شایان مرادی">
 
-<meta name="robots" content="index, follow">
 
-<link rel="canonical" href="{{ url()->current() }}">
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="{{ $nemone->name ?? $nemone->title }} | شایان وبمستر">
-<meta property="og:description" content="{{ strip_tags(substr($nemone->describtion ?? $nemone->title ?? '', 0, 160)) }}">
+<meta property="og:description" content="{{ \Illuminate\Support\Str::limit(strip_tags($nemone->describtion ?? $nemone->title ?? ''), 160) }}">
 <meta property="og:url" content="{{ url()->current() }}">
-<meta property="og:image" content="{{ asset('img/' . ($nemone->image ?? 'logo.png')) }}">
+<meta property="og:image" content="{{ asset('img/' . ($nemone->image ?? 'favicon.png')) }}">
 <meta property="og:site_name" content="شایان وبمستر">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $nemone->name ?? $nemone->title }}">
-<meta name="twitter:description" content="{{ strip_tags(substr($nemone->describtion ?? $nemone->title ?? '', 0, 160)) }}">
-<meta name="twitter:image" content="{{ asset('img/' . ($nemone->image ?? 'logo.png')) }}">
+<meta name="twitter:description" content="{{ \Illuminate\Support\Str::limit(strip_tags($nemone->describtion ?? $nemone->title ?? ''), 160) }}">
+<meta name="twitter:image" content="{{ asset('img/' . ($nemone->image ?? 'favicon.png')) }}">
 
 <!-- Schema.org JSON-LD -->
 <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    "name": "{{ $nemone->name ?? $nemone->title }}",
-    "description": "{{ strip_tags($nemone->describtion ?? $nemone->title ?? '') }}",
-    "image": "{{ asset('img/' . ($nemone->image ?? 'logo.png')) }}",
-    "url": "{{ url()->current() }}"
-}
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'CreativeWork',
+    'name' => $nemone->name ?? $nemone->title,
+    'description' => \Illuminate\Support\Str::limit(strip_tags($nemone->describtion ?? ''), 300),
+    'image' => asset('img/' . ($nemone->image ?? 'favicon.png')),
+    'url' => url()->current(),
+    'creator' => ['@id' => url('/') . '#organization'],
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
 </script>
+@endsection
+
+@section('content')
 
 <!-- ==================== PAGE CONTENT ==================== -->
 <section class="single-nemone-page" style="padding: 120px 0 80px; min-height: 100vh;">

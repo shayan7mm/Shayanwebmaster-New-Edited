@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('robots', 'noindex, follow')
 
 @section('content')
 <div class="container">

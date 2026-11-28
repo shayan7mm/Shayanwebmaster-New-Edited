@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-<link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/fonts.css') }}">
 <link rel="stylesheet" href="{{ asset('css/MoneyMaking.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}">
@@ -21,7 +20,6 @@
     <meta property="og:title" content="همکاری با ما | افزایش درآمد و توسعه کسب و کار">
     <meta property="og:description" content="با ما همکاری کنید و کسب و کار خود را متحول کنید">
     <meta property="og:type" content="website">
-    <meta name="robots" content="index, follow">
 @endsection
 
 <section class="cooperation-section">

@@ -1,37 +1,39 @@
 @extends('layouts.app')
 
-@section('content')
-
+@section('meta')
 <title>خدمات طراحی سایت، سئو، هوش مصنوعی و گرافیک | شایان وبمستر</title>
 
 <meta name="description" content="مشاهده تمامی خدمات شایان وبمستر شامل طراحی سایت اختصاصی، سئو، طراحی لوگو و گرافیک، هوش مصنوعی، اتوماسیون کسب و کار و راهکارهای دیجیتال مارکتینگ.">
 
 <meta name="keywords" content="طراحی سایت, سئو, طراحی لوگو, طراحی گرافیک, هوش مصنوعی, طراحی وب سایت, خدمات دیجیتال مارکتینگ">
 
-<meta name="robots" content="index,follow">
 
-<link rel="canonical" href="{{ url()->current() }}">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="خدمات شایان وبمستر">
 <meta property="og:description" content="مشاهده تمامی خدمات تخصصی طراحی سایت، سئو، هوش مصنوعی و گرافیک.">
 <meta property="og:url" content="{{ url()->current() }}">
-<meta property="og:image" content="{{ asset('img/logo.png') }}">
+<meta property="og:image" content="{{ asset('img/favicon.png') }}">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="خدمات شایان وبمستر">
 <meta name="twitter:description" content="خدمات تخصصی توسعه کسب و کار دیجیتال">
-<meta name="twitter:image" content="{{ asset('img/logo.png') }}">
+<meta name="twitter:image" content="{{ asset('img/favicon.png') }}">
 
 <script type="application/ld+json">
-{
-    "@context":"https://schema.org",
-    "@type":"ItemList",
-    "name":"خدمات شایان وبمستر",
-    "description":"لیست خدمات تخصصی طراحی سایت، سئو، گرافیک و هوش مصنوعی",
-    "numberOfItems":"{{ count($services) }}"
-}
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'ItemList',
+    'name' => 'خدمات شایان وبمستر',
+    'numberOfItems' => $services->count(),
+    'itemListElement' => $services->values()->map(fn ($s, $i) => [
+        '@type' => 'ListItem', 'position' => $i + 1, 'name' => $s->title, 'url' => route('service.show', $s->slug),
+    ])->all(),
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
 </script>
+@endsection
+
+@section('content')
 
 <section class="services-page">
 

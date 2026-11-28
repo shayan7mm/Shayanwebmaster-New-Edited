@@ -1,29 +1,67 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <!-- SEO Meta Tags -->
-    <title>شایان وب مستر | طراحی سایت و برنامه نویسی</title>
-    <meta name="description"
-        content="فروش مجازیت رو به ما بسپار. طراحی و توسعه انواع وبسایت، سئو، طراحی لوگو و دیجیتال مارکتینگ">
-    <meta name="keywords"
-        content="طراحی سایت, سئو, دیجیتال مارکتینگ, طراحی لوگو">
+    <meta name="color-scheme" content="dark">
+
+    {{-- SEO: هر صفحه می‌تواند بخش meta را تعریف کند؛ در غیر این صورت مقادیر پیش‌فرض استفاده می‌شود --}}
+    @hasSection('meta')
+        @yield('meta')
+    @else
+        <title>@yield('title', 'شایان وب مستر | طراحی سایت، سئو و دیجیتال مارکتینگ')</title>
+        <meta name="description" content="@yield('description', 'طراحی و توسعه انواع وبسایت، سئو، طراحی لوگو و دیجیتال مارکتینگ با شایان وب مستر. فروش مجازی کسب و کارت رو به ما بسپار.')">
+        <meta property="og:title" content="@yield('title', 'شایان وب مستر | طراحی سایت، سئو و دیجیتال مارکتینگ')">
+        <meta property="og:description" content="@yield('description', 'طراحی، توسعه و سئو وبسایت به همراه مشاوره تخصصی با شایان وب مستر')">
+        <meta property="og:url" content="{{ url()->current() }}">
+        <meta property="og:type" content="website">
+        <meta property="og:image" content="{{ asset('img/favicon.png') }}">
+        <meta name="twitter:card" content="summary_large_image">
+    @endif
+    <meta name="robots" content="@yield('robots', 'index, follow, max-image-preview:large')">
+    <link rel="canonical" href="@yield('canonical', url()->current())">
     <meta name="author" content="شایان مرادی">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="shayanwebmaster.ir"> <!-- لینک وبسایت -->
-    <!-- Open Graph -->
-    <meta property="og:title" content="Neural – طراحی وب سایت ، طراحی گرافیک و دیجیتال مارکتینگ">
-    <meta property="og:description" content="صفر تا طراحی ، توسعه ، سئو وبسایت به همراه مشاوره تخصصی و آموزش با شایان وب مستر">
-    <!-- <meta property="og:image" content="./assets/images/og-neural.jpg"> -->
-    <meta property="og:url" content="shayanwebmaster"> <!-- لینک وبسایت -->
-    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="شایان وب مستر">
     <meta property="og:locale" content="fa_IR">
+
+    {{-- Structured data: Organization + WebSite --}}
+    <script type="application/ld+json">
+    {!! json_encode([
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Organization',
+                '@id' => url('/') . '#organization',
+                'name' => 'شایان وب مستر',
+                'alternateName' => 'ShayanWebMaster',
+                'url' => url('/'),
+                'logo' => asset('img/favicon.png'),
+                'email' => 'moradis742@gmail.com',
+                'telephone' => '+989179992797',
+                'sameAs' => [
+                    'https://www.instagram.com/shayan_webmaster',
+                    'https://t.me/shayan7mm',
+                    'https://www.linkedin.com/in/shayan-moradi-888914333',
+                    'https://github.com/shayan7mm',
+                ],
+            ],
+            [
+                '@type' => 'WebSite',
+                '@id' => url('/') . '#website',
+                'name' => 'شایان وب مستر',
+                'url' => url('/'),
+                'inLanguage' => 'fa-IR',
+                'publisher' => ['@id' => url('/') . '#organization'],
+            ],
+        ],
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+    </script>
+    @stack('schema')
+
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('img/favicon1.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('img/favicon1.png') }}">
-    <!-- <link rel="apple-touch-icon" href="./assets/images/apple-touch-icon.png"> -->
+    <link rel="apple-touch-icon" href="{{ asset('img/favicon.png') }}">
     <meta name="theme-color" content="#0a0a0f">
     <!-- Fonts -->
     <link rel="stylesheet" href="{{ asset('assets/css/fonts.css') }}">
@@ -31,7 +69,6 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}">
     <!-- AOS Animation -->
     <link rel="stylesheet" href="{{ asset('assets/vendor/aos/aos.css') }}">
-    <script src="{{ asset('assets/vendor/aos/aos.js') }}"></script>
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ asset('assets/css/index.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/animations.css') }}">
@@ -71,8 +108,8 @@
     <nav class="navbar" id="navbar">
         <div class="container">
             <div class="nav-wrapper">
-                <a href="{{ route('user') }}" class="logo" >
-                    <img src="{{ asset('img/favicon.png') }}" style="height: 80px; width: 80px" >
+                <a href="{{ route('user') }}" class="logo" aria-label="صفحه اصلی شایان وب مستر">
+                    <img src="{{ asset('img/favicon.png') }}" alt="لوگوی شایان وب مستر" width="80" height="80">
                   
                 </a>
                 
@@ -112,15 +149,12 @@
                 </ul>
                 
                 <div class="nav-actions">
-                    <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
-                        <i class="fas fa-moon"></i>
-                    </button>
                     @Auth
-                    <a href="{{ route('logout') }}" target="_blank" class="btn btn-primary btn-sm">
+                    <a href="{{ route('logout') }}" class="btn btn-primary btn-sm">
                       خروج
                     </a>
                     @else
-                    <a href="{{ route('login') }}" target="_blank" class="btn btn-primary btn-sm">
+                    <a href="{{ route('login') }}" class="btn btn-primary btn-sm">
                        ورود
                     </a>
                     @endif
@@ -143,7 +177,7 @@
                 <h2 class="cta-title">آینده از همین امروز شروع می‌شود</h2>
                 <p class="cta-description">همین حالا رایگان شروع کنید و کسب و کار خودتون رو هوشمند و به روز کنید</p>
                 <div class="cta-buttons">
-                    <a href="tel:09179992797" target="_blank" class="btn btn-primary btn-lg">
+                    <a href="tel:+989179992797" class="btn btn-primary btn-lg">
                         <i class="fas fa-play-circle"></i> تماس
                     </a>
                     <a href="{{ route('contact') }}" class="btn btn-white btn-lg">
@@ -159,24 +193,23 @@
         <div class="container">
             <div class="footer-top">
                 <div class="footer-col" data-aos="fade-up">
-                    <div class="footer-logo"><a href="{{ route('user') }}" class="logo" >
-                    <img src="{{ asset('img/favicon.png') }}" style="height: 80px; width: 80px" >
+                    <div class="footer-logo"><a href="{{ route('user') }}" class="logo" aria-label="صفحه اصلی شایان وب مستر">
+                    <img src="{{ asset('img/favicon.png') }}" alt="لوگوی شایان وب مستر" width="80" height="80">
                   
                 </a> <span>Shayan <span class="highlight">WebMaster</span></span></div>
                     <p>نسل جدید طراحی وبسایت و دیجیتال مارکتینگ – سریع، دقیق، امن</p>
                     <div class="footer-social">
-                        <a href="https://www.instagram.com/shayan_webmaster"><i class="fab fa-instagram"></i></a>
-                        <a href="https://t.me/shayan7mm" target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-telegram"></i>
+                        <a href="https://www.instagram.com/shayan_webmaster" target="_blank" rel="noopener" aria-label="اینستاگرام"><i class="fab fa-instagram"></i></a>
+                        <a href="https://t.me/shayan7mm" target="_blank" rel="noopener" aria-label="تلگرام"><i class="fab fa-telegram"></i>
                         </a>
-                        <a href="https://www.linkedin.com/in/shayan-moradi-888914333"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://github.com/shayan7mm"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/shayan-moradi-888914333" target="_blank" rel="noopener" aria-label="لینکدین"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/shayan7mm" target="_blank" rel="noopener" aria-label="گیت‌هاب"><i class="fab fa-github"></i></a>
                     </div>
                 </div>
                 <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
                     <h3>صفحات</h3>
                     <ul class="footer-links">
-                        <li><a href="{{ route('addNemonekar') }}">نمونه کار </a></li>
+                        <li><a href="{{ route('allNemone') }}">نمونه کارها</a></li>
                         <li><a href="{{ route('sefaresh') }}">ثبت سفارش</a></li>
                         <li><a href="{{ route('coworking') }}">همکاری</a></li>
                         <li><a href="{{ route('blog') }}">مقالات</a></li>
@@ -185,9 +218,9 @@
                 <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
                     <h3>پشتیبانی</h3>
                     <ul class="footer-contact">
-                        <li><i class="fas fa-envelope"></i> moradis742@gmail.com</li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:moradis742@gmail.com">moradis742@gmail.com</a></li>
                         <li><i class="fab fa-telegram"></i> @shayan7mm</li>
-                        <li><i class="fas fa-phone"></i> 09179992797</li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:+989179992797">09179992797</a></li>
                     </ul>
                 </div>
             </div>

@@ -2,53 +2,50 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\BlogPost;
+use App\Models\nemonekar;
+use App\Models\Service;
 use Illuminate\Support\Facades\Response;
-use App\Models\BlogPost; // مدل مقالات
-use App\Models\Nemonekar; // مدل نمونه‌کارها (اگر داری)
 
 class SitemapController extends Controller
 {
     public function index()
     {
+        // فقط صفحات عمومی و قابل ایندکس (صفحات POST، پنل‌ها و فرم‌های noindex حذف شده‌اند)
         $urls = [
-            url('/'),
-            url('/contactToUs'),
-            url('/blog'),
-            url('/customerInfo'),
-            url('/sefaresh'),
-            url('/allNemone'),
+            ['loc' => route('user'), 'lastmod' => null, 'priority' => '1.0'],
+            ['loc' => route('services.all'), 'lastmod' => null, 'priority' => '0.9'],
+            ['loc' => route('allNemone'), 'lastmod' => null, 'priority' => '0.8'],
+            ['loc' => route('blog'), 'lastmod' => null, 'priority' => '0.8'],
+            ['loc' => route('contact'), 'lastmod' => null, 'priority' => '0.6'],
+            ['loc' => route('customersInfo'), 'lastmod' => null, 'priority' => '0.5'],
         ];
 
-        // اضافه کردن مقالات از دیتابیس
-        $posts = BlogPost::latest()->get();
-        foreach ($posts as $post) {
-            $urls[] = url('/blog/blogDetail/' . $post->slug);
+        foreach (Service::whereNotNull('slug')->get() as $service) {
+            $urls[] = ['loc' => route('service.show', $service->slug), 'lastmod' => $service->updated_at, 'priority' => '0.8'];
         }
 
-        // اضافه کردن نمونه‌کارها از دیتابیس (در صورتی که مدلش رو داشته باشی)
-        if (class_exists('App\Models\Nemonekar')) {
-            $nemonehkarha = Nemonekar::all();
-            foreach ($nemonehkarha as $nemone) {
-                $urls[] = url('/singleNemone/' . $nemone->id);
-            }
+        foreach (BlogPost::where('is_published', 1)->whereNotNull('slug')->latest('published_at')->get() as $post) {
+            $urls[] = ['loc' => route('blogDetail', $post->slug), 'lastmod' => $post->updated_at, 'priority' => '0.7'];
         }
 
-        // تولید سایت مپ XML
-        $sitemapContent = '<?xml version="1.0" encoding="UTF-8"?>';
-        $sitemapContent .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+        foreach (nemonekar::all() as $item) {
+            $urls[] = ['loc' => route('singleNemone', $item->id), 'lastmod' => $item->updated_at, 'priority' => '0.6'];
+        }
 
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
         foreach ($urls as $url) {
-            $sitemapContent .= '<url>';
-            $sitemapContent .= '<loc>' . htmlspecialchars($url) . '</loc>';
-            $sitemapContent .= '<lastmod>' . date('Y-m-d') . '</lastmod>';
-            $sitemapContent .= '<changefreq>weekly</changefreq>';
-            $sitemapContent .= '<priority>0.8</priority>';
-            $sitemapContent .= '</url>';
+            $xml .= '  <url>';
+            $xml .= '<loc>' . htmlspecialchars($url['loc'], ENT_XML1) . '</loc>';
+            if ($url['lastmod']) {
+                $xml .= '<lastmod>' . $url['lastmod']->toAtomString() . '</lastmod>';
+            }
+            $xml .= '<priority>' . $url['priority'] . '</priority>';
+            $xml .= "</url>\n";
         }
+        $xml .= '</urlset>';
 
-        $sitemapContent .= '</urlset>';
-
-        return Response::make($sitemapContent, 200, ['Content-Type' => 'application/xml']);
+        return Response::make($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }
 }

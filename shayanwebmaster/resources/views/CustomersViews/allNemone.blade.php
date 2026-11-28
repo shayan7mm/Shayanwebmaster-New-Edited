@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
-@section('content')
-
+@section('meta')
 <!-- ==================== SEO META TAGS ==================== -->
 <title>نمونه کارهای طراحی سایت، سئو و هوش مصنوعی | شایان وبمستر</title>
 
@@ -11,48 +10,41 @@
 
 <meta name="author" content="شایان مرادی">
 
-<meta name="robots" content="index, follow">
 
-<link rel="canonical" href="{{ url()->current() }}">
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="نمونه کارهای شایان وبمستر | طراحی سایت، سئو، هوش مصنوعی">
 <meta property="og:description" content="مشاهده نمونه کارهای واقعی و پروژه‌های انجام شده تیم شایان وبمستر در زمینه طراحی سایت، سئو، گرافیک و هوش مصنوعی">
 <meta property="og:url" content="{{ url()->current() }}">
-<meta property="og:image" content="{{ asset('img/logo.png') }}">
+<meta property="og:image" content="{{ asset('img/favicon.png') }}">
 <meta property="og:site_name" content="شایان وبمستر">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="نمونه کارهای شایان وبمستر">
 <meta name="twitter:description" content="پروژه‌های موفق طراحی سایت، سئو و هوش مصنوعی تیم شایان وبمستر">
-<meta name="twitter:image" content="{{ asset('img/logo.png') }}">
+<meta name="twitter:image" content="{{ asset('img/favicon.png') }}">
 
 <!-- Schema.org JSON-LD -->
-@if(isset($services) && $services && count($services) > 0)
 <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "نمونه کارهای شایان وبمستر",
-    "description": "لیست پروژه‌های انجام شده در زمینه طراحی سایت، سئو، گرافیک و هوش مصنوعی",
-    "url": "{{ url()->current() }}",
-    "numberOfItems": "{{ count($services) }}",
-    "itemListElement": [
-        @foreach($services as $index => $service)
-        {
-            "@type": "ListItem",
-            "position": {{ $index + 1 }},
-            "name": "{{ $service->title ?? $service->name ?? 'پروژه' }}",
-            "url": "{{ route('service.show', $service->slug ?? $service->id) }}",
-            "description": "{{ strip_tags($service->description ?? $service->title ?? '') }}"
-        }@if(!$loop->last),@endif
-        @endforeach
-    ]
-}
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'ItemList',
+    'name' => 'نمونه کارهای شایان وبمستر',
+    'url' => url()->current(),
+    'numberOfItems' => $nemone->count(),
+    'itemListElement' => $nemone->values()->map(fn ($item, $i) => [
+        '@type' => 'ListItem',
+        'position' => $i + 1,
+        'name' => $item->name ?? $item->title ?? 'نمونه کار',
+        'url' => route('singleNemone', $item->id),
+    ])->all(),
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
 </script>
-@endif
+@endsection
+
+@section('content')
 
 <!-- ==================== PAGE CONTENT ==================== -->
 <section class="services-page" style="padding: 100px 0 80px; min-height: 100vh;">

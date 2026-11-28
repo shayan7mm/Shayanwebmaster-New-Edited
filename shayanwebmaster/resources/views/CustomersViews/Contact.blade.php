@@ -1,7 +1,8 @@
 @extends('layouts.app')
+@section('title', 'تماس با ما | شایان وب مستر')
+@section('description', 'راه‌های ارتباط با شایان وب مستر: تلفن، ایمیل، تلگرام و فرم تماس. برای مشاوره طراحی سایت و سئو با ما در ارتباط باشید.')
 
 @section('content')
-<link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/fonts.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/vendor/aos/aos.css') }}">
@@ -184,6 +185,7 @@
 
 <section class="section">
     <div class="container">
+        <h1 class="section-title" style="text-align:center; margin: 110px 0 40px;">تماس با شایان وب مستر</h1>
         <div class="contact-grid">
             <!-- Contact Info -->
             <div data-aos="fade-right">

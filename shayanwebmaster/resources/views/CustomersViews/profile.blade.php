@@ -1,7 +1,7 @@
 @extends('layouts.app')
+@section('robots', 'noindex, follow')
 
 @section('content')
-<link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/fonts.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/vendor/aos/aos.css') }}">
@@ -279,7 +279,6 @@
     <title>پروفایل کاربری | شایان وب مستر</title>
     <meta name="description" content="پروفایل کاربری شما در شایان وب مستر. مشاهده کد معرف، تحلیل کسب و کار و همکاری با ما">
     <meta name="keywords" content="پروفایل, کاربری, کد معرف, شایان وب مستر">
-    <meta name="robots" content="index, follow">
 @endsection
 
 <section class="profile-section">

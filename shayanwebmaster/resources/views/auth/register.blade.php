@@ -1,7 +1,7 @@
 @extends('layouts.app')
+@section('robots', 'noindex, follow')
 
 @section('content')
-<link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/fonts.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/vendor/aos/aos.css') }}">
@@ -213,16 +213,15 @@
     <meta property="og:title" content="ثبت نام | شایان وب مستر">
     <meta property="og:description" content="همین حالا عضو شوید">
     <meta property="og:type" content="website">
-    <meta name="robots" content="index, follow">
 @endsection
 
 <section class="register-section">
     <!-- فرم ثبت نام -->
     <div class="register-form" data-aos="fade-up">
-        <h2 class="register-title">
+        <h1 class="register-title">
             <i class="fas fa-user-plus"></i>
             ثبت نام
-        </h2>
+        </h1>
 
         <form method="POST" action="{{ route('register') }}">
             @csrf

@@ -1,7 +1,7 @@
 @extends('layouts.app')
+@section('robots', 'noindex, follow')
 
 @section('content')
-<link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/fonts.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/vendor/aos/aos.css') }}">
@@ -198,17 +198,16 @@
     <meta property="og:title" content="ورود | شایان وب مستر">
     <meta property="og:description" content="وارد حساب کاربری خود شوید">
     <meta property="og:type" content="website">
-    <meta name="robots" content="index, follow">
 @endsection
 
 <section class="login-section">
    
     <!-- فرم ورود -->
     <div class="login-form" data-aos="fade-up">
-        <h2 class="login-title">
+        <h1 class="login-title">
             <i class="fas fa-sign-in-alt"></i>
             ورود به حساب
-        </h2>
+        </h1>
 
         <form method="POST" action="{{ route('login') }}">
             @csrf

@@ -1,0 +1,13 @@
+User-agent: *
+Disallow: /admin
+Disallow: /profile
+Disallow: /answersPannel
+Disallow: /customerInfo/question
+Disallow: /codeMaking
+Disallow: /chat
+Disallow: /allcomments
+Disallow: /upload
+Disallow: /logout
+Disallow: /password/
+
+Sitemap: https://shayanwebmaster.ir/sitemap.xml
