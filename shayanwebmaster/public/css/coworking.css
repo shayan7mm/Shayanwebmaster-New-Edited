@@ -1,0 +1,166 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0f0715;
+    color: white;
+    padding-top: 70px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .back-button {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    padding: 6px 9px 9px ;
+    background: linear-gradient(0deg, #0f0715 0%, #45277b 100%);
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  .code-section{
+    background: linear-gradient(180deg, #45277b 0%, #0f0715 100%);
+    width: 303px;
+    max-height: 450px;
+    overflow-y: auto;    border-radius: 25px;
+    margin-bottom: 22px;
+    text-align: right;
+    height: 480px;
+    margin-bottom: 20px;
+  
+  }
+  .code-section h3 {
+    font-size: 27px;
+    margin: 20px 27px 0px 0;
+    font-family: 'YekanBakhBold';
+  
+  }
+  
+  .generate-btn {
+    background-color: #ffffff;
+    color: #0f0715;
+    padding: 10px 60px;
+    font-size: 22px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    font-family: 'YekanBakhBold';
+  }
+  
+  .code-section p {
+    font-size: 20px;
+    text-align: right;
+    color: #E0D5D5;
+    width: 233px;
+    margin-top: 5px;
+    margin-left: auto;
+    margin-right: 27px;
+    line-height: 1.5;
+    font-family: 'YekanBakhLight';
+  }
+  .collab-btn {
+    background-color: #45277b;
+    font-size: large;
+    font-family: 'YekanBakhBold';
+  
+  }
+  
+  .analysis-btn {
+    background-color: #45277b;
+    font-size: large;
+    font-family: 'YekanBakhBold';
+    padding-bottom: 30px;
+  
+  }
+  .collab-btn {
+    background: linear-gradient(45deg, #0f0715 0%, #45277b 100%);
+    border: none;
+    padding: 15px 10px 15px 10px ;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+  }
+  .analysis-btn{
+    background: linear-gradient(45deg, #0f0715 0%, #45277b 100%);
+    border: none;
+    padding: 15px 10px 15px 10px ;
+    border-radius: 10px;
+    width: 220px;
+    color: white;
+    cursor: pointer;
+  
+  }
+  @font-face {
+    font-family: 'YekanBakhBold';
+    src: url('../css/fonts/YekanBakh-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+  }
+  
+  @font-face {
+    font-family: 'YekanBakhBlack';
+    src: url('../css/fonts/YekanBakh-Black.ttf') format('truetype');
+    font-style: normal;
+  }
+  
+  @font-face {
+    font-family: 'YekanBakhSemiBold';
+    src: url('../css/fonts/YekanBakh-SemiBold.ttf') format('truetype');
+    font-style: normal;
+  }
+  
+  @font-face {
+    font-family: 'YekanBakhRegular';
+    src: url('../css/fonts/YekanBakh-Regular.ttf') format('truetype');
+    font-style: normal;
+  }
+  
+  @font-face {
+    font-family: 'YekanBakhLight';
+    src: url('../css/fonts/YekanBakh-Light.ttf') format('truetype');
+    font-style: normal;
+  }
+  
+  .money{
+    font-family: YekanBakhBold;
+    text-align: center;
+    font-size: 38px;
+  }
+  .work-btn {
+    background-color: #45277b;
+    font-size: 20px;
+    font-family: 'YekanBakhBold';
+  
+  
+  }
+  .work-btn{
+    background: linear-gradient(45deg, #D9D9D9 0%, #A1A1A1 100%);
+    border: none;
+    width: 201px;
+    padding: 15px 10px 15px 10px ;
+    border-radius: 18px;
+    color: black;
+    cursor: pointer;
+    margin-bottom: 26px;
+    
+  }
+  .work-btn-container{
+    display: flex;
+    justify-content: center;
+  }
+
+  .logo {
+    position: absolute;
+    top: 10px; /* فاصله از بالا */
+    right: 10px; /* فاصله از راست */
+  }
+  
+  .logo img {
+    height: 100px;
+    width: 100px;
+  }

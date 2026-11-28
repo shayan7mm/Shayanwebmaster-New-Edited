@@ -1,0 +1,289 @@
+/* صفحه همکاری با ما - سبک نئونی */
+    .cooperation-section {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 120px 20px 80px;
+        background: var(--bg-primary);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* افکت پس‌زمینه */
+    .cooperation-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.03) 0%, transparent 50%);
+        pointer-events: none;
+    }
+
+    /* دکمه بازگشت */
+    .back-button {
+        position: fixed;
+        top: 100px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-primary);
+        font-size: 24px;
+        transition: all 0.3s ease;
+        z-index: 100;
+        text-decoration: none;
+    }
+
+    .back-button:hover {
+        border-color: var(--accent-cyan);
+        color: var(--accent-cyan);
+        transform: translateX(-5px);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    }
+
+ 
+
+    /* عنوان اصلی */
+    .money-title {
+        font-size: 3rem;
+        font-weight: 700;
+        margin: 0 0 50px;
+        background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 5px 20px rgba(0, 255, 255, 0.3);
+        text-align: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* کانتینر اصلی */
+    .code-section-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 40px;
+        max-width: 1100px;
+        width: 100%;
+        margin: 0 auto 60px;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* کارت‌ها */
+    .code-section {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 45px 35px;
+        text-align: center;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .code-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+        transform: translateX(-100%);
+        transition: transform 0.6s ease;
+    }
+
+    .code-section:hover::before {
+        transform: translateX(100%);
+    }
+
+    .code-section:hover {
+        border-color: var(--accent-cyan);
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px -15px rgba(0, 255, 255, 0.2);
+    }
+
+    .code-section h3 {
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, var(--text-primary), var(--accent-cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .code-section p {
+        color: var(--text-secondary);
+        font-size: 1.05rem;
+        line-height: 1.6;
+        margin-bottom: 30px;
+    }
+
+    /* دکمه‌های کارت‌ها */
+    .work-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+        color: white;
+        padding: 12px 35px;
+        border-radius: 40px;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(0, 255, 255, 0.3);
+        text-decoration: none;
+    }
+
+    .work-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(0, 255, 255, 0.5);
+        gap: 15px;
+        color: white;
+        text-decoration: none;
+    }
+
+    /* بخش پایین (ثبت نام) */
+    .register-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
+        margin-top: 20px;
+    }
+
+    .register-section h3 {
+        text-align: center;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: var(--text-primary);
+    }
+
+    .register-section p {
+        text-align: center;
+        font-size: 1rem;
+        max-width: 320px;
+        color: var(--text-secondary);
+        margin-bottom: 25px;
+    }
+
+    .register-section .congrats {
+        text-align: center;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--accent-green);
+        padding: 20px 30px;
+        background: var(--bg-card);
+        border: 1px solid var(--accent-green);
+        border-radius: var(--radius-md);
+        box-shadow: 0 0 30px rgba(0, 255, 136, 0.1);
+    }
+
+    .analysis-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+        color: white;
+        padding: 14px 45px;
+        border-radius: 40px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(138, 43, 226, 0.3);
+        text-decoration: none;
+    }
+
+    .analysis-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(138, 43, 226, 0.5);
+        gap: 15px;
+        color: white;
+        text-decoration: none;
+    }
+
+    /* ریسپانسیو */
+    @media (max-width: 992px) {
+        .money-title {
+            font-size: 2.5rem;
+        }
+        .code-section-container {
+            gap: 30px;
+            padding: 0 20px;
+        }
+        .code-section {
+            padding: 35px 25px;
+        }
+        .code-section h3 {
+            font-size: 1.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .cooperation-section {
+            padding: 100px 15px 60px;
+        }
+        .money-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+        .code-section-container {
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        .back-button {
+            top: 80px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+        }
+       
+     
+        .code-section h3 {
+            font-size: 1.3rem;
+        }
+        .code-section p {
+            font-size: 0.95rem;
+        }
+        .register-section h3 {
+            font-size: 1.3rem;
+        }
+        .register-section .congrats {
+            font-size: 1rem;
+            padding: 15px 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .money-title {
+            font-size: 1.6rem;
+        }
+        .code-section {
+            padding: 30px 20px;
+        }
+        .work-btn, .analysis-btn {
+            padding: 10px 25px;
+            font-size: 0.9rem;
+        }
+        .register-section h3 {
+            font-size: 1.1rem;
+        }
+        .register-section p {
+            font-size: 0.9rem;
+        }
+    }

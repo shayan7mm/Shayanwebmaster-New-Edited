@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="420" height="580" viewBox="0 0 420 580" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" dir="rtl">
+  <defs>
+    <!-- فیلترهای گلو اصلی -->
+    <filter id="glowSoft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.9 0" result="c"/>
+      <feMerge>
+        <feMergeNode in="c"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="glowCyan" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.97  0 0 0 0 1  0 0 0 1 0"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="blur"/>
+      </feMerge>
+    </filter>
+
+    <filter id="glowMagenta" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 1  0 0 0 0 0.24  0 0 0 0 0.95  0 0 0 1 0"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="blur"/>
+      </feMerge>
+    </filter>
+
+    <filter id="glowLime" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.49  0 0 0 0 1  0 0 0 0 0.35  0 0 0 1 0"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="blur"/>
+      </feMerge>
+    </filter>
+
+    <filter id="glowBlue" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.29  0 0 0 0 0.64  0 0 0 0 1  0 0 0 1 0"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="blur"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="rgba(41,247,255,.95)"/>
+      <stop offset=".45" stop-color="rgba(255,61,242,.85)"/>
+      <stop offset="1" stop-color="rgba(125,255,90,.75)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- انیمیشن‌های اصلی داخل فایل SVG (بدون تغییر) -->
+  <style type="text/css">
+    <![CDATA[
+      .neon {
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2.2;
+        opacity: .95;
+        stroke-dasharray: 10 14;
+        animation: dash 9s linear infinite;
+      }
+      .neon.thin {
+        stroke-width: 1.5;
+        opacity: .85;
+        stroke-dasharray: 6 12;
+      }
+      .neon.solid {
+        stroke-dasharray: none;
+        animation: none;
+        opacity: .85;
+      }
+      .cyan { stroke: #29f7ff; filter: url(#glowCyan); }
+      .magenta { stroke: #ff3df2; filter: url(#glowMagenta); }
+      .lime { stroke: #7dff5a; filter: url(#glowLime); }
+      .blue { stroke: #4aa3ff; filter: url(#glowBlue); }
+
+      .ring {
+        fill: none;
+        stroke-width: 2;
+        opacity: .7;
+        stroke: url(#ringGrad);
+        filter: url(#glowSoft);
+        animation: pulse 4.2s ease-in-out infinite;
+      }
+      .ring.r2 { opacity: .55; animation-duration: 5.5s; }
+      .ring.r3 { opacity: .40; animation-duration: 6.8s; }
+
+      .node {
+        opacity: .95;
+        filter: url(#glowSoft);
+        animation: nodePulse 2.8s ease-in-out infinite;
+      }
+      .node.cyan { fill: #29f7ff; }
+      .node.magenta { fill: #ff3df2; }
+      .node.lime { fill: #7dff5a; }
+      .node.blue { fill: #4aa3ff; }
+
+      .chip { opacity: .85; filter: url(#glowSoft); }
+      .chip rect {
+        fill: rgba(255,255,255,.05);
+        stroke: rgba(41,247,255,.55);
+        stroke-width: 1;
+      }
+
+      @keyframes dash {
+        to { stroke-dashoffset: -240; }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: .45; }
+        50% { opacity: .85; }
+      }
+      @keyframes nodePulse {
+        0%, 100% { opacity: .55; }
+        50% { opacity: 1; }
+      }
+    ]]>
+  </style>
+
+  <!-- کل محتوا را نسبت به محور عمودی    -->
+  <g transform="scale(-1,1) translate(-420,0)">
+
+    <!-- حلقه‌های کانسنتریک  -->
+    <g opacity=".9">
+      <circle class="ring" cx="210" cy="200" r="140"/>
+      <circle class="ring r2" cx="210" cy="200" r="160"/>
+      <circle class="ring r3" cx="210" cy="200" r="185"/>
+    </g>
+
+
+
+    <!-- خطوط مدار  -->
+    <g transform="scale(0.45) translate(20,50)">
+      <path class="neon cyan" d="M35,110 H150 Q190,110 190,150 T230,190 H310 Q350,190 350,230 T390,270 H440"/>
+      <path class="neon thin blue" d="M35,150 H120 Q155,150 155,185 T190,220 H290 Q320,220 320,250 T350,280 H435"/>
+      <path class="neon magenta" d="M35,200 H170 Q210,200 210,240 T250,280 H325 Q365,280 365,320 T405,360 H442"/>
+      <path class="neon thin lime" d="M35,255 H140 Q175,255 175,290 T210,325 H305 Q340,325 340,360 T375,395 H440"/>
+      <path class="neon cyan" d="M35,310 H160 Q200,310 200,350 T240,390 H335 Q375,390 375,430 T415,470 H445"/>
+    </g>
+
+    <g transform="scale(0.45) translate(480,50)">
+      <path class="neon magenta" d="M865,110 H750 Q710,110 710,150 T670,190 H590 Q550,190 550,230 T510,270 H460"/>
+      <path class="neon thin lime" d="M865,155 H780 Q745,155 745,190 T710,225 H610 Q580,225 580,255 T550,285 H465"/>
+      <path class="neon cyan" d="M865,205 H720 Q680,205 680,245 T640,285 H575 Q535,285 535,325 T495,365 H458"/>
+      <path class="neon thin blue" d="M865,260 H760 Q725,260 725,295 T690,330 H600 Q565,330 565,360 T530,390 H460"/>
+      <path class="neon lime" d="M865,315 H740 Q700,315 700,355 T660,395 H565 Q525,395 525,435 T485,475 H455"/>
+    </g>
+
+    <!-- اتصال‌های افقی کوتاه  -->
+    <g opacity=".95" transform="scale(0.45) translate(20,50)">
+
+      <path class="neon solid cyan" d="M110,470 H250 Q285,470 285,435 T320,400 H410"/>
+    </g>
+    <g opacity=".95" transform="scale(0.45) translate(480,50)">
+      <path class="neon solid magenta" d="M500,70 H635 Q675,70 675,110 T715,150 H820"/>
+      <path class="neon solid lime" d="M520,520 H650 Q690,520 690,485 T725,450 H835"/>
+    </g>
+
+    <!-- نودها  -->
+    <g transform="scale(0.45) translate(20,50)">
+      <circle class="node cyan" cx="200" cy="150" r="5.7"/>
+      <circle class="node magenta" cx="700" cy="120" r="5.7"/>
+      <circle class="node lime" cx="180" cy="450" r="5.7"/>
+
+      <circle class="node cyan" cx="450" cy="82" r="5.7"/>
+      <circle class="node blue" cx="650" cy="300" r="5.7"/>
+
+      <circle class="node magenta" cx="590" cy="190" r="4.5"/>
+      <circle class="node lime" cx="335" cy="390" r="4.5"/>
+
+    </g>
+
+    <!-- هاله مرکزی -->
+    <circle cx="210" cy="200" r="120" fill="rgba(41,247,255,.04)"/>
+    <circle cx="210" cy="200" r="130" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+  </g>
+</svg>

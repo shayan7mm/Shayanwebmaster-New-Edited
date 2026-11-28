@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" class="hero-bg">
+  <style>
+    <![CDATA[
+      .concentric-main { stroke: rgba(0, 255, 149, 0.4); stroke-width: 2; fill: none; filter: drop-shadow(0 0 12px rgba(0, 255, 225, 0.8)); }
+      .concentric-secondary { stroke: rgba(0, 180, 255, 0.25); stroke-width: 1.4; fill: none; stroke-dasharray: 4 10; opacity: 0.8; filter: drop-shadow(0 0 16px rgba(0,180,255,0.7)); }
+      .tech-lines { fill: none; stroke-linecap: round; stroke-width: 1.8; stroke: url(#gradLine); filter: drop-shadow(0 0 7px rgba(0,255,220,0.9)) drop-shadow(0 0 18px rgba(0,120,255,0.9)); stroke-dasharray: 2 8; animation: dashFlow 50s linear infinite; }
+      .tech-lines-strong { fill: none; stroke: url(#gradLineStrong); stroke-width: 2.5; stroke-dasharray: 1000 1000; stroke-dashoffset: 2000; stroke-linecap: round; opacity: 0.9; filter: drop-shadow(0 0 4px #00ffff); animation: dashFlow 40s linear infinite, trace 5s ease-out forwards, glowPulse 3.6s ease-in-out infinite; }
+      .pulse-dot { fill: #00fff2; filter: drop-shadow(0 0 10px rgba(0,255,242,1)); animation: pulseDot 30s ease-in-out infinite; }
+      .ring-rotate { transform-origin: 450px 300px; animation: rotateRing 40s linear infinite; }
+      .ring-rotate.fast { animation-duration: 26s; }
+
+      @keyframes dashFlow { from { stroke-dashoffset: 2000; } to { stroke-dashoffset: 0; } }
+      @keyframes trace { to { stroke-dashoffset: 0; } }
+      @keyframes glowPulse { 0%, 100% { filter: drop-shadow(0 0 5px rgba(0,255,255,0.9)) drop-shadow(0 0 16px rgba(0,255,153,0.7)); } 50% { filter: drop-shadow(0 0 12px rgba(0,255,255,1)) drop-shadow(0 0 30px rgba(0,255,153,0.9)); } }
+      @keyframes pulseDot { 0%, 100% { transform: translate(-150%, 0) perspective(800px) rotateX(360deg); opacity: 0.63; } 50% { transform: translate(100%, 0) perspective(800px) rotateY(360deg) rotateX(-180deg); opacity: 0.7; } }
+      @keyframes rotateRing { to { transform: rotate(-360deg); } }
+    ]]>
+  </style>
+
+  <defs>
+    <linearGradient id="gradLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="40%" stop-color="#00ffbf"/>
+      <stop offset="100%" stop-color="#00b4ff"/>
+    </linearGradient>
+    <linearGradient id="gradLineStrong" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00ffea"/>
+      <stop offset="50%" stop-color="#00ff99"/>
+      <stop offset="100%" stop-color="#00f5ff"/>
+    </linearGradient>
+    <radialGradient id="nodeGrad" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#a8ffff"/>
+      <stop offset="100%" stop-color="#00ffd5"/>
+    </radialGradient>
+  </defs>
+
+  <!-- حلقه‌های نئونی پشت دایره اصلی -->
+  <g class="ring-rotate">
+    <circle class="concentric-main" cx="450" cy="300" r="245" />
+
+  </g>
+
+ 
+
+  <!-- لاین‌های سمت چپ -->
+  <path class="tech-lines-strong" d="M40,110 H190 Q240,110 265,145 T310,200 H370 Q410,200 435,245 T480,310 H500" />
+  <path class="tech-lines" d="M40,170 H180 Q230,170 255,210 T300,265 H360 Q400,265 425,310 T470,370 H500" />
+  <path class="tech-lines" d="M40,230 H170 Q220,230 245,275 T290,335 H350 Q390,335 415,385 T460,450 H500" />
+  <path class="tech-lines" d="M40,290 H160 Q210,290 235,335 T280,395 H340 Q380,395 405,445 T450,510 H500" />
+
+
+  <!-- لاین‌های سمت راست -->
+  <path class="tech-lines-strong" d="M860,110 H710 Q660,110 635,145 T590,200 H530 Q490,200 465,245 T420,310 H400" />
+  <path class="tech-lines" d="M860,170 H720 Q670,170 645,210 T600,265 H540 Q500,265 475,310 T430,370 H400" />
+  <path class="tech-lines" d="M860,230 H730 Q680,230 655,275 T610,335 H550 Q510,335 485,385 T440,450 H400" />
+  <path class="tech-lines" d="M860,290 H740 Q690,290 665,335 T620,395 H560 Q520,395 495,445 T450,510 H400" />
+
+
+
+</svg>

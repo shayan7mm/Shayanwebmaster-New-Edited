@@ -1,0 +1,6 @@
+[16-May-2025 18:09:34 Asia/Tehran] PHP Warning:  Undefined variable $logFile in /home3/fmxlwfuj/public_html/log_notify.php on line 4
+[16-May-2025 18:09:34 Asia/Tehran] PHP Fatal error:  Uncaught ValueError: Path cannot be empty in /home3/fmxlwfuj/public_html/log_notify.php:4
+Stack trace:
+#0 /home3/fmxlwfuj/public_html/log_notify.php(4): fopen('', 'r')
+#1 {main}
+  thrown in /home3/fmxlwfuj/public_html/log_notify.php on line 4

@@ -1,0 +1,176 @@
+<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+<defs>
+    <!-- گرادیانت حرکتی -->
+    <linearGradient id="motionGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" style="stop-color:#ff6b35">
+            <animate attributeName="stop-color" values="#ff6b35;#f7931e;#ff6b35" dur="2s" repeatCount="indefinite"/>
+        </stop>
+        <stop offset="100%" style="stop-color:#ff0066">
+            <animate attributeName="stop-color" values="#ff0066;#cc00ff;#ff0066" dur="2s" repeatCount="indefinite"/>
+        </stop>
+    </linearGradient>
+    <linearGradient id="motionGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" style="stop-color:#00d4ff"/>
+        <stop offset="100%" style="stop-color:#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="filmGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#333"/>
+        <stop offset="50%" style="stop-color:#1a1a2e"/>
+        <stop offset="100%" style="stop-color:#333"/>
+    </linearGradient>
+    <filter id="motionBlur">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1,0"/>
+    </filter>
+    <filter id="motionGlow">
+        <feGaussianBlur stdDeviation="2" result="glow"/>
+        <feMerge>
+            <feMergeNode in="glow"/>
+            <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+    </filter>
+</defs>
+
+<!-- نوار فیلم بالا -->
+<g>
+    <rect x="0" y="5" width="80" height="12" fill="url(#filmGrad)" opacity="0.8"/>
+    <!-- سوراخ‌های فیلم -->
+    <g fill="#000">
+        <rect x="5" y="7" width="4" height="8" rx="1" opacity="0.8">
+            <animate attributeName="x" values="5;-10;75" dur="3s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="20" y="7" width="4" height="8" rx="1" opacity="0.8">
+            <animate attributeName="x" values="20;5;90" dur="3s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="35" y="7" width="4" height="8" rx="1" opacity="0.8">
+            <animate attributeName="x" values="35;20;105" dur="3s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="50" y="7" width="4" height="8" rx="1" opacity="0.8">
+            <animate attributeName="x" values="50;35;120" dur="3s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="65" y="7" width="4" height="8" rx="1" opacity="0.8">
+            <animate attributeName="x" values="65;50;135" dur="3s" repeatCount="indefinite"/>
+        </rect>
+    </g>
+</g>
+
+<!-- نوار فیلم پایین -->
+<g>
+    <rect x="0" y="63" width="80" height="12" fill="url(#filmGrad)" opacity="0.8"/>
+    <g fill="#000">
+        <rect x="5" y="65" width="4" height="8" rx="1" opacity="0.8">
+            <animate attributeName="x" values="5;-10;75" dur="3s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="20" y="65" width="4" height="8" rx="1" opacity="0.8">
+            <animate attributeName="x" values="20;5;90" dur="3s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="35" y="65" width="4" height="8" rx="1" opacity="0.8">
+            <animate attributeName="x" values="35;20;105" dur="3s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="50" y="65" width="4" height="8" rx="1" opacity="0.8">
+            <animate attributeName="x" values="50;35;120" dur="3s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="65" y="65" width="4" height="8" rx="1" opacity="0.8">
+            <animate attributeName="x" values="65;50;135" dur="3s" repeatCount="indefinite"/>
+        </rect>
+    </g>
+</g>
+
+<!-- منطقه اصلی ویدیو -->
+<rect x="5" y="18" width="70" height="44" fill="#0a0a1a" opacity="0.5" rx="2"/>
+
+<!-- خطوط موج حرکتی -->
+<g opacity="0.4">
+    <path d="M8 40 Q20 30, 32 40 T56 40 T80 40" fill="none" stroke="#00d4ff" stroke-width="1">
+        <animate attributeName="d" 
+            values="M8 40 Q20 30, 32 40 T56 40 T80 40;
+                    M8 40 Q20 50, 32 40 T56 40 T80 40;
+                    M8 40 Q20 30, 32 40 T56 40 T80 40" 
+            dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="stroke" values="#00d4ff;#ff0066;#00d4ff" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <path d="M0 45 Q15 55, 30 45 T60 45 T90 45" fill="none" stroke="#7c3aed" stroke-width="0.8">
+        <animate attributeName="d" 
+            values="M0 45 Q15 55, 30 45 T60 45 T90 45;
+                    M0 45 Q15 35, 30 45 T60 45 T90 45;
+                    M0 45 Q15 55, 30 45 T60 45 T90 45" 
+            dur="2.5s" repeatCount="indefinite"/>
+    </path>
+</g>
+
+<!-- دکمه پخش مرکزی -->
+<g transform="translate(40, 40)" filter="url(#motionGlow)">
+    <!-- حلقه بیرونی -->
+    <circle cx="0" cy="0" r="18" fill="none" stroke="url(#motionGrad1)" stroke-width="2" opacity="0.6">
+        <animate attributeName="r" values="18;20;18" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- حلقه داخلی -->
+    <circle cx="0" cy="0" r="14" fill="rgba(255,107,53,0.2)" stroke="url(#motionGrad1)" stroke-width="1">
+        <animate attributeName="r" values="14;15;14" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- مثلث پخش -->
+    <polygon points="-5,-8 -5,8 9,0" fill="url(#motionGrad1)">
+        <animate attributeName="fill-opacity" values="1;0.7;1" dur="1s" repeatCount="indefinite"/>
+    </polygon>
+</g>
+
+<!-- اثر دنباله حرکت -->
+<g filter="url(#motionBlur)" opacity="0.6">
+    <polygon points="32,32 32,48 46,40" fill="#ff6b35" opacity="0.3">
+        <animate attributeName="opacity" values="0.3;0;0.3" dur="1s" repeatCount="indefinite"/>
+        <animate attributeName="transform" values="translate(0,0);translate(-10,0);translate(0,0)" dur="1s" repeatCount="indefinite"/>
+    </polygon>
+    <polygon points="28,32 28,48 42,40" fill="#ff6b35" opacity="0.2">
+        <animate attributeName="opacity" values="0.2;0;0.2" dur="1s" begin="0.2s" repeatCount="indefinite"/>
+        <animate attributeName="transform" values="translate(0,0);translate(-15,0);translate(0,0)" dur="1s" begin="0.2s" repeatCount="indefinite"/>
+    </polygon>
+</g>
+
+<!-- ذرات حرکتی پرواز کننده -->
+<g>
+    <circle cx="55" cy="40" r="1.5" fill="#fff">
+        <animate attributeName="cx" values="50;75" dur="0.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;0" dur="0.8s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="40;32" dur="0.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="55" cy="40" r="1" fill="#ff6b35">
+        <animate attributeName="cx" values="50;78" dur="1s" begin="0.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;0" dur="1s" begin="0.2s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="40;38" dur="1s" begin="0.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="55" cy="40" r="1.2" fill="#00d4ff">
+        <animate attributeName="cx" values="50;72" dur="0.9s" begin="0.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;0" dur="0.9s" begin="0.4s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="40;48" dur="0.9s" begin="0.4s" repeatCount="indefinite"/>
+    </circle>
+</g>
+
+<!-- تایم‌لاین پایین -->
+<g transform="translate(10, 56)">
+    <rect x="0" y="0" width="60" height="3" fill="#333" rx="1.5"/>
+    <rect x="0" y="0" width="25" height="3" fill="url(#motionGrad1)" rx="1.5">
+        <animate attributeName="width" values="0;60;0" dur="4s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="25" cy="1.5" r="4" fill="url(#motionGrad1)">
+        <animate attributeName="cx" values="0;60;0" dur="4s" repeatCount="indefinite"/>
+    </circle>
+</g>
+
+<!-- نشانگر زمان -->
+<text x="72" y="59" font-family="monospace" font-size="5" fill="#fff" opacity="0.7">
+    <tspan>0:</tspan>
+    <tspan>
+        <animate attributeName="textContent" values="00;15;30;45;00" dur="4s" repeatCount="indefinite"/>
+    </tspan>
+</text>
+
+<!-- برچسب "به زودی" -->
+<g transform="translate(55, 22)" opacity="0.9">
+    <rect x="0" y="0" width="20" height="8" rx="2" fill="url(#motionGrad1)">
+        <animate attributeName="opacity" values="0.8;1;0.8" dur="1.5s" repeatCount="indefinite"/>
+    </rect>
+    <text x="10" y="6" font-family="Tahoma" font-size="4" fill="#fff" text-anchor="middle">SOON</text>
+</g>
+</svg>
