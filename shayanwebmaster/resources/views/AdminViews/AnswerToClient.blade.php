@@ -1,340 +1,80 @@
-<!DOCTYPE html>
+@extends('layouts.admin')
 
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+@section('title', 'پاسخ به تحلیل')
+@section('page-title', 'تحلیل کسب و کار ' . $question->user_name)
+@section('page-subtitle', 'نوع کسب و کار: ' . $question->business_type)
 
-<title>بررسی تحلیل کسب و کار</title>
+@section('actions')
+    <a href="{{ route('adminAnswers') }}" class="btn btn-ghost"><i class="fa-solid fa-arrow-right"></i> بازگشت</a>
+@endsection
 
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+@section('content')
+@php
+    // برچسب گزینه‌ها همان متن فرم پرسشنامه است (CustomersViews/QuestionCustomer)
+    $fields = [
+        'website' => ['وبسایت', [20 => 'بله، وبسایت دارم', 0 => 'وبسایت ندارم']],
+        'seo' => ['سئو', [10 => 'دائما روی رشد و سئوی سایتم کار می‌کنم', 5 => 'سایت دارم ولی از سئو اطلاعی ندارم', 0 => 'اصلا سایتی ندارم']],
+        'logo' => ['لوگو', [10 => 'لوگوی اختصاصی دارم', 5 => 'از لوگوی آماده استفاده می‌کنم', 0 => 'لوگو ندارم']],
+        'instagram' => ['اینستاگرام', [20 => 'فعالم و پیج حرفه‌ای و کاملی دارم', 10 => 'فعالم ولی حرفه‌ای و مستمر نیست', 5 => 'فقط پیج دارم ولی درآمدی ازش ندارم', 0 => 'فعال نیستم']],
+        'phisical_ad' => ['تبلیغات فیزیکی', [15 => 'دائما تبلیغات می‌کنم', 10 => 'فقط گاهی تبلیغات می‌کنم', 0 => 'تا حالا تبلیغی انجام ندادم']],
+        'virtual_ad' => ['تبلیغات مجازی', [10 => 'دائما در فضای مجازی تبلیغ می‌کنم', 5 => 'فقط گاهی تبلیغ می‌کنم', 0 => 'اصلا تبلیغ نمی‌کنم']],
+        'professional_sales' => ['فروش حرفه‌ای', [10 => 'دوره‌های فروش حرفه‌ای دیده‌ام', 5 => 'فروش به صورت سنتی را بلدم', 0 => 'اطلاعات خاصی درباره فروش ندارم']],
+        'coaching' => ['کوچینگ و مشاوره', [5 => 'مشاوره می‌گیرم (دائم یا در صورت نیاز)', 0 => 'هیچ وقت مشاوره نگرفته‌ام']],
+    ];
+    $score = collect(array_keys($fields))->sum(fn ($f) => (int) $question->$f);
+    $maxScore = collect($fields)->sum(fn ($f) => max(array_keys($f[1])));
+@endphp
 
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    font-family:'Vazirmatn',sans-serif;
-    background:#f4f7fb;
-    direction:rtl;
-    color:#1e293b;
-}
-
-.container{
-    max-width:1200px;
-    margin:auto;
-    padding:40px 15px;
-}
-
-.header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:20px;
-    margin-bottom:25px;
-    flex-wrap:wrap;
-}
-
-.header-title{
-    background:linear-gradient(135deg,#1e293b,#334155);
-    color:#fff;
-    padding:18px 24px;
-    border-radius:18px;
-    font-size:22px;
-    font-weight:700;
-}
-
-.back-btn{
-    text-decoration:none;
-    background:#2563eb;
-    color:#fff;
-    padding:12px 22px;
-    border-radius:12px;
-    font-weight:600;
-    transition:.2s;
-}
-
-.back-btn:hover{
-    background:#1d4ed8;
-    color:#fff;
-}
-
-.card-box{
-    background:#fff;
-    border-radius:24px;
-    padding:30px;
-    box-shadow:0 15px 50px rgba(15,23,42,.08);
-}
-
-.table-wrapper{
-    overflow-x:auto;
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-}
-
-th{
-    background:#f8fafc;
-    color:#334155;
-    padding:16px;
-    border-bottom:1px solid #e5e7eb;
-    width:220px;
-    font-weight:700;
-}
-
-td{
-    padding:16px;
-    border-bottom:1px solid #eef2f7;
-}
-
-tr:last-child td,
-tr:last-child th{
-    border-bottom:none;
-}
-
-select{
-    width:100%;
-    border:1px solid #dbe2ea;
-    border-radius:12px;
-    padding:12px;
-    font-family:'Vazirmatn',sans-serif;
-    background:#fff;
-}
-
-.description-box{
-    background:#f8fafc;
-    padding:18px;
-    border-radius:14px;
-    line-height:2;
-}
-
-.answer-box{
-    margin-top:30px;
-    background:#fff;
-    border-radius:24px;
-    padding:30px;
-    box-shadow:0 15px 50px rgba(15,23,42,.08);
-}
-
-.answer-title{
-    font-size:22px;
-    font-weight:800;
-    margin-bottom:20px;
-}
-
-textarea{
-    width:100%;
-    min-height:220px;
-    border:1px solid #dbe2ea;
-    border-radius:18px;
-    padding:18px;
-    resize:vertical;
-    font-family:'Vazirmatn',sans-serif;
-    outline:none;
-}
-
-textarea:focus{
-    border-color:#2563eb;
-}
-
-.submit-btn{
-    border:none;
-    background:#16a34a;
-    color:#fff;
-    padding:14px 30px;
-    border-radius:14px;
-    font-family:'Vazirmatn',sans-serif;
-    font-weight:700;
-    margin-top:15px;
-    cursor:pointer;
-}
-
-.submit-btn:hover{
-    background:#15803d;
-}
-
-@media(max-width:768px){
-
-    .header{
-        flex-direction:column;
-        align-items:stretch;
-    }
-
-    .header-title{
-        text-align:center;
-        font-size:18px;
-    }
-
-    .back-btn{
-        text-align:center;
-    }
-
-    .card-box,
-    .answer-box{
-        padding:18px;
-    }
-
-    table{
-        min-width:700px;
-    }
-
-}
-
-</style>
-
-</head>
-
-<body>
-
-<div class="container">
-
-```
-<div class="header">
-
-    <div class="header-title">
-        نوع کسب و کار : {{$question->business_type}}
-    </div>
-
-    <a href="{{ route('adminAnswers') }}" class="back-btn">
-        بازگشت
-    </a>
-
-</div>
-
-<div class="card-box">
-
-    <div class="table-wrapper">
-
-        <table>
-
-            <tr>
-                <th>اینستاگرام</th>
-                <td>
-                    <select disabled>
-                        <option value="5" {{ $question->instagram == 5 ? 'selected' : '' }}>فقط پیج دارم ولی درآمدی ازش ندارم</option>
-                        <option value="0" {{ $question->instagram == 0 ? 'selected' : '' }}>فعال نیستم</option>
-                    </select>
-                </td>
-            </tr>
-
-            <tr>
-                <th>سئو</th>
-                <td>
-                    <select disabled>
-                        <option value="10" {{ $question->seo == 20 ? 'selected' : '' }}>دائما روی رشد و سئوی سایتم کار میکنم</option>
-                        <option value="5" {{ $question->seo == 5 ? 'selected' : '' }}>سایت دارم ولی از سئو اطلاعی ندارم</option>
-                        <option value="0" {{ $question->seo == 0 ? 'selected' : '' }}>اصلا سایتی ندارم</option>
-                    </select>
-                </td>
-            </tr>
-
-            <tr>
-                <th>کوچینگ</th>
-                <td>
-                    <select disabled>
-                        <option value="5" {{ $question->coaching == 5 ? 'selected' : '' }}>کوچ دائم دارم و مشاوره میگیرم</option>
-                        <option value="5" {{ $question->coaching == 5 ? 'selected' : '' }}>در صورت نیاز مشاوره میگیرم</option>
-                        <option value="0" {{ $question->coaching == 0 ? 'selected' : '' }}>هیچ وقت مشاوره نگرفته ام</option>
-                    </select>
-                </td>
-            </tr>
-
-            <tr>
-                <th>فروش حرفه‌ای</th>
-                <td>
-                    <select disabled>
-                        <option value="10" {{ $question->professional_sales == 10 ? 'selected' : '' }}>دوره های فروش حرفه ای دیده ام</option>
-                        <option value="5" {{ $question->professional_sales == 5 ? 'selected' : '' }}>فروش بصورت سنتی را بلدم</option>
-                        <option value="0" {{ $question->professional_sales == 0 ? 'selected' : '' }}>اطلاعات خاصی درباره فروش ندارم</option>
-                    </select>
-                </td>
-            </tr>
-
-            <tr>
-                <th>لوگو</th>
-                <td>
-                    <select disabled>
-                        <option value="10" {{ $question->logo == 10 ? 'selected' : '' }}>لوگوی اختصاصی دارم</option>
-                        <option value="5" {{ $question->logo == 5 ? 'selected' : '' }}>از لوگوی آماده استفاده می کنم</option>
-                        <option value="0" {{ $question->logo == 0 ? 'selected' : '' }}>لوگو ندارم</option>
-                    </select>
-                </td>
-            </tr>
-
-            <tr>
-                <th>تبلیغات فیزیکی</th>
-                <td>
-                    <select disabled>
-                        <option value="15" {{ $question->phisical_ad == 15 ? 'selected' : '' }}>دائما تبلیغات میکنم</option>
-                        <option value="10" {{ $question->phisical_ad == 10 ? 'selected' : '' }}>فقط گاهی تبلیغات میکنم</option>
-                        <option value="0" {{ $question->phisical_ad == 0 ? 'selected' : '' }}>تا حالا تبلیغی انجام ندادم</option>
-                    </select>
-                </td>
-            </tr>
-
-            <tr>
-                <th>تبلیغات مجازی</th>
-                <td>
-                    <select disabled>
-                        <option value="10" {{ $question->virtual_ad == 10 ? 'selected' : '' }}>دائما در فضای مجازی تبلیغ میکنم</option>
-                        <option value="5" {{ $question->virtual_ad == 5 ? 'selected' : '' }}>فقط گاهی تبلیغ میکنم</option>
-                        <option value="0" {{ $question->virtual_ad == 0 ? 'selected' : '' }}>اصلا تبلیغ نمیکنم</option>
-                    </select>
-                </td>
-            </tr>
-
-            <tr>
-                <th>توضیحات</th>
-                <td>
-                    <div class="description-box">
-                        {{ $question->decribtion }}
+<div class="grid grid-3">
+    <div class="card span-2">
+        <div class="card-header">
+            <h2>پاسخ‌های پرسشنامه</h2>
+            <span class="badge badge-muted">امتیاز: {{ $score }} از {{ $maxScore }}</span>
+        </div>
+        <div class="card-body">
+            <dl class="info-list">
+                @foreach ($fields as $field => [$label, $options])
+                    <div class="info-row">
+                        <dt>{{ $label }}</dt>
+                        <dd>{{ $options[(int) $question->$field] ?? ($question->$field ?? '—') }}</dd>
                     </div>
-                </td>
-            </tr>
-
-        </table>
-
+                @endforeach
+                <div class="info-row">
+                    <dt>توضیحات کاربر</dt>
+                    <dd>{{ $question->decribtion ?: '—' }}</dd>
+                </div>
+            </dl>
+        </div>
     </div>
 
-</div>
+    <div class="grid" style="align-content: start;">
+        <div class="card">
+            <div class="card-header"><h2>اطلاعات تماس</h2></div>
+            <div class="card-body">
+                <dl class="info-list">
+                    <div class="info-row"><dt>نام</dt><dd>{{ $question->user_name }}</dd></div>
+                    <div class="info-row"><dt>تلفن</dt><dd><a href="tel:{{ $question->phone }}" class="ltr">{{ $question->phone }}</a></dd></div>
+                    <div class="info-row"><dt>تاریخ ثبت</dt><dd>{{ $question->created_at ? \Morilog\Jalali\Jalalian::fromCarbon($question->created_at)->format('Y/m/d H:i') : '—' }}</dd></div>
+                </dl>
+            </div>
+        </div>
 
-<div class="answer-box">
-
-    <div class="answer-title">
-        ثبت پاسخ تحلیل
+        <div class="card">
+            <div class="card-header"><h2>ثبت پاسخ تحلیل</h2></div>
+            <div class="card-body">
+                <form action="{{ route('insertAnswer') }}" method="POST" class="form-grid">
+                    @csrf
+                    <input type="hidden" name="question_id" value="{{ $question->id }}">
+                    <div class="field full">
+                        <label for="answer">پاسخ برای کاربر</label>
+                        <textarea id="answer" name="answer" class="textarea" rows="8" required placeholder="تحلیل و پیشنهادهای خود را بنویسید...">{{ old('answer') }}</textarea>
+                    </div>
+                    <div class="form-actions full">
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> ثبت پاسخ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
-
-    <form action="{{ route('insertAnswer') }}" method="POST">
-
-        @csrf
-
-        <textarea
-            name="answer"
-            placeholder="پاسخ خود را برای کاربر وارد کنید..."
-        ></textarea>
-
-        <input
-            type="hidden"
-            name="question_id"
-            value="{{ $question->id }}"
-        >
-
-        <button type="submit" class="submit-btn">
-            ثبت پاسخ
-        </button>
-
-    </form>
-
 </div>
-```
-
-</div>
-
-</body>
-</html>
+@endsection

@@ -339,7 +339,7 @@
                         <label for="instagram">اینستامارکتینگ</label>
                     </div>
                     <div class="checkbox-item">
-                        <input type="checkbox" id="digital-package" name="digital-package" value="پکیج کامل دیجیتال مارکتینگ">
+                        <input type="checkbox" id="digital-package" name="digital_package" value="پکیج کامل دیجیتال مارکتینگ">
                         <label for="digital-package">پکیج کامل دیجیتال مارکتینگ</label>
                     </div>
                 </div>

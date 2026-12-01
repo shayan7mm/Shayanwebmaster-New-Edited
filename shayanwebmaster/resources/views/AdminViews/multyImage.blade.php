@@ -1,46 +1,40 @@
-<!DOCTYPE html>
-<html dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>اضافه کردن آلبوم جدید</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-</head>
-<body>
-    <div class="container mt-5">
-        <h1 class="text-center">اضافه کردن آلبوم جدید</h1>
+@extends('layouts.admin')
 
-        <div class="d-flex justify-content-center mt-4">
-            <a class="btn btn-primary mx-2" href="{{ route('admin') }}">بازگشت به پنل ادمین</a>
-            <a class="btn btn-primary mx-2" href="{{ route('nemonekar') }}">بازگشت به پنل نمونه کارها</a>
-        </div>
+@section('title', 'افزودن تصویر به آلبوم')
+@section('page-title', 'افزودن تصویر به آلبوم نمونه کار')
 
-        <form class="mt-5" action="{{ route('insertMultyImage') }}" method="POST" enctype="multipart/form-data">
+@section('actions')
+    <a href="{{ route('DeleteMultyImage') }}" class="btn btn-secondary"><i class="fa-solid fa-images"></i> مشاهده آلبوم‌ها</a>
+@endsection
+
+@section('content')
+<div class="card">
+    <div class="card-body">
+        <form action="{{ route('insertMultyImage') }}" method="POST" enctype="multipart/form-data" class="form-grid">
             @csrf
-            <div class="mb-3">
-                <label for="alt_image" class="form-label">Alt for picture</label>
-                <input type="text" class="form-control" id="alt_image" name="alt_image">
-            </div>
-            <div class="mb-3">
-                <label for="image" class="form-label">اضافه کردن تصویر نمونه کار</label>
-                <input type="file" class="form-control" id="image" name="image">
-            </div>
-            <div class="mb-3">
-                <label for="nemonekar_id" class="form-label">انتخاب دسته بندی</label>
-                <select class="form-select" id="nemonekar_id" name="nemonekar_id">
-                    <option selected>انتخاب دسته بندی</option>
-                    @foreach ($nemonekars as $nemonekar)
-                        <option value="{{ $nemonekar->id }}">{{ $nemonekar->title }}</option>
+            <div class="field">
+                <label for="nemonekar_id">نمونه کار</label>
+                <select class="select" id="nemonekar_id" name="nemonekar_id" required>
+                    <option value="">انتخاب نمونه کار</option>
+                    @foreach ($nemonekars as $item)
+                        <option value="{{ $item->id }}" @selected(old('nemonekar_id') == $item->id)>{{ $item->title }}</option>
                     @endforeach
                 </select>
             </div>
-            <button type="submit" class="btn btn-success">تکمیل و اضافه کردن</button>
+            <div class="field">
+                <label for="alt_image">متن جایگزین تصویر (alt)</label>
+                <input type="text" class="input" id="alt_image" name="alt_image" value="{{ old('alt_image') }}" placeholder="مثلاً: صفحه اصلی سایت فروشگاهی">
+                <span class="hint">برای سئو و دسترسی‌پذیری، تصویر را کوتاه توصیف کنید.</span>
+            </div>
+            <div class="field full">
+                <label for="image">تصویر</label>
+                <input type="file" class="input" id="image" name="image" accept="image/*" required data-preview="#preview">
+                <img id="preview" class="preview" alt="">
+            </div>
+            <div class="form-actions full">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> افزودن تصویر</button>
+            </div>
         </form>
     </div>
-</body>
-</html>
+</div>
+@endsection

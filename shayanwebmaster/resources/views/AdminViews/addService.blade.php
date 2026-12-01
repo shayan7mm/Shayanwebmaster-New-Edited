@@ -1,104 +1,37 @@
-<!DOCTYPE html>
-<html dir="rtl">
-<head>
+@extends('layouts.admin')
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+@section('title', 'افزودن خدمت')
+@section('page-title', 'افزودن خدمت جدید')
 
-<title>افزودن خدمت</title>
+@section('actions')
+    <a href="{{ route('services') }}" class="btn btn-ghost"><i class="fa-solid fa-arrow-right"></i> بازگشت</a>
+@endsection
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<link rel="stylesheet" href="https://unpkg.com/jodit@4.0.1/es2021/jodit.min.css"/>
-
-</head>
-<body>
-
-<div class="container py-5">
-
-    <div class="card shadow">
-
-        <div class="card-body">
-
-            <h2 class="mb-4">
-                افزودن خدمت جدید
-            </h2>
-
-            <a href="{{ route('services') }}"
-               class="btn btn-secondary mb-4">
-
-                بازگشت
-
-            </a>
-
-            <form
-            action="{{ route('insertService') }}"
-            method="POST"
-            enctype="multipart/form-data">
-
-                @csrf
-
-                <div class="mb-3">
-
-                    <label>
-                        عنوان خدمت
-                    </label>
-
-                    <input
-                    type="text"
-                    name="title"
-                    class="form-control">
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label>
-                        تصویر
-                    </label>
-
-                    <input
-                    type="file"
-                    name="image"
-                    class="form-control">
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label>
-                        توضیحات
-                    </label>
-
-                    <textarea
-                    id="editor"
-                    name="description"
-                    class="form-control"></textarea>
-
-                </div>
-
-                <button
-                class="btn btn-success">
-
-                    ذخیره خدمت
-
-                </button>
-
-            </form>
-
-        </div>
-
+@section('content')
+<div class="card">
+    <div class="card-body">
+        <form action="{{ route('insertService') }}" method="POST" enctype="multipart/form-data" class="form-grid">
+            @csrf
+            <div class="field">
+                <label for="title">عنوان خدمت</label>
+                <input type="text" class="input" id="title" name="title" value="{{ old('title') }}" required minlength="3">
+            </div>
+            <div class="field">
+                <label for="image">تصویر</label>
+                <input type="file" class="input" id="image" name="image" accept="image/*" required data-preview="#preview">
+                <img id="preview" class="preview" alt="">
+            </div>
+            <div class="field full">
+                <label for="description">توضیحات</label>
+                <textarea id="description" name="description" class="textarea" data-editor="jodit">{{ old('description') }}</textarea>
+            </div>
+            <div class="form-actions full">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> ذخیره خدمت</button>
+                <a href="{{ route('services') }}" class="btn btn-ghost">انصراف</a>
+            </div>
+        </form>
     </div>
-
 </div>
+@endsection
 
-<script src="https://unpkg.com/jodit@4.0.1/es2021/jodit.min.js"></script>
-
-<script>
-
-Jodit.make('#editor');
-
-</script>
-
-</body>
-</html>
+@include('AdminViews.partials.jodit')

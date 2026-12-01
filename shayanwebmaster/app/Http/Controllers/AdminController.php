@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Str;
 use App\Models\answers;
+use App\Models\BlogPost;
+use App\Models\Comment;
 use App\Models\ContactToUs;
 use App\Models\nemonekar;
 use App\Models\option;
@@ -18,8 +20,20 @@ class AdminController extends Controller
 {
     public function admin()
     {
-        $options = option ::all();
-        return view("AdminViews.admin" , ['options' => $options]);
+        $options = option::all();
+
+        $stats = [
+            ['route' => 'services', 'icon' => 'fa-layer-group', 'label' => 'خدمات', 'value' => Service::count()],
+            ['route' => 'nemonekar', 'icon' => 'fa-briefcase', 'label' => 'نمونه کارها', 'value' => nemonekar::count(), 'tone' => 'accent'],
+            ['route' => 'blogs', 'icon' => 'fa-newspaper', 'label' => 'مقالات منتشرشده', 'value' => BlogPost::where('is_published', 1)->count(), 'tone' => 'success'],
+            ['route' => 'allcomments', 'icon' => 'fa-comments', 'label' => 'کامنت در انتظار تایید', 'value' => Comment::where('is_approved', 0)->count(), 'tone' => 'warning'],
+            ['route' => 'orders', 'icon' => 'fa-cart-shopping', 'label' => 'سفارشات', 'value' => sefaresh::count()],
+            ['route' => 'contactUs', 'icon' => 'fa-envelope-open-text', 'label' => 'پیام‌های کاربران', 'value' => ContactToUs::count(), 'tone' => 'accent'],
+            ['route' => 'adminAnswers', 'icon' => 'fa-chart-line', 'label' => 'تحلیل بدون پاسخ', 'value' => Question::whereNotIn('id', answers::pluck('question_id'))->count(), 'tone' => 'warning'],
+            ['route' => 'users', 'icon' => 'fa-users', 'label' => 'کاربران', 'value' => User::count(), 'tone' => 'success'],
+        ];
+
+        return view("AdminViews.admin", ['options' => $options, 'stats' => $stats]);
     }
 
     public function contactUs()

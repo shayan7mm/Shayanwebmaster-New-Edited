@@ -1,143 +1,87 @@
-<!DOCTYPE html>
-<html lang="fa">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ویرایش پست وبلاگ</title>
-    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            direction: rtl;
-            padding: 20px;
-        }
-        .container {
-            max-width: 700px;
-            margin: 0 auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 0 15px rgba(0,0,0,0.1);
-        }
-        h2 {
-            text-align: center;
-            margin-bottom: 20px;
-            color: #333;
-        }
-        label {
-            font-weight: bold;
-            margin-top: 15px;
-            display: block;
-        }
-        input, textarea {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-        }
-        .image-preview {
-            width: 100%;
-            max-height: 200px;
-            object-fit: cover;
-            margin-top: 10px;
-            border-radius: 6px;
-        }
-        .btn-group {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 25px;
-        }
-        button {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        .save-btn { background-color: #28a745; color: white; }
-        .cancel-btn { background-color: #dc3545; color: white; }
+@extends('layouts.admin')
 
-        .ck-editor__editable_inline {
-            min-height: 400px;
-        }
-    </style>
-</head>
-<body>
+@section('title', 'ویرایش مقاله')
+@section('page-title', 'ویرایش مقاله')
+@section('page-subtitle', $post->title)
 
-    <div class="container">
-        <h2>ویرایش پست وبلاگ</h2>
+@section('actions')
+    @if ($post->is_published)
+        <a href="{{ route('blogDetail', $post->slug) }}" class="btn btn-ghost" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> مشاهده در سایت</a>
+    @else
+        <a href="{{ route('blog.show', $post->slug) }}" class="btn btn-ghost"><i class="fa-solid fa-eye"></i> پیش‌نمایش</a>
+    @endif
+    <a href="{{ route('blogs') }}" class="btn btn-ghost"><i class="fa-solid fa-arrow-right"></i> بازگشت</a>
+@endsection
 
-        @if(session('success'))
-            <div style="color: green; font-weight: bold; margin-bottom: 15px;">{{ session('success') }}</div>
-        @endif
+@section('content')
+<form action="{{ route('updateBlog') }}" method="POST" enctype="multipart/form-data" class="grid grid-3">
+    @csrf
+    <input type="hidden" name="id" value="{{ $post->id }}">
 
-        <form action="{{ route('updateBlog') }}" method="POST" enctype="multipart/form-data">
-            @csrf
-            <input type="hidden" name="id" value="{{ $post->id }}">
-
-            <label for="title">عنوان:</label>
-            <input type="text" name="title" value="{{ old('title', $post->title) }}" required>
-
-            <label for="slug">اسلاگ (Slug):</label>
-            <input type="text" name="slug" value="{{ old('slug', $post->slug) }}">
-
-            <label for="content">محتوا:</label>
-            <textarea id="editor" name="content">{{ old('content', $post->content) }}</textarea>
-
-            <label for="meta_title">متا عنوان:</label>
-            <input type="text" name="meta_title" value="{{ old('meta_title', $post->meta_title) }}">
-
-            <label for="meta_description">متا توضیحات:</label>
-            <textarea name="meta_description" rows="3">{{ old('meta_description', $post->meta_description) }}</textarea>
-
-            <label for="focus_keyword">کلمات کلیدی (Keyword اصلی):</label>
-            <input type="text" name="focus_keyword" value="{{ old('focus_keyword', $post->focus_keyword) }}">
-
-            <label for="tags">تگ‌ها (با , یا ، جدا کنید):</label>
-            <input type="text" name="tags" value="{{ old('tags', $post->tags) }}">
-
-            <label for="featured_image">تصویر شاخص:</label>
-            <input type="file" name="featured_image" onchange="previewImage(event)">
-            <img id="image-preview" class="image-preview" 
-                 src="{{ asset($post->featured_image) }}" 
-                 onerror="this.src='{{ asset('img/default.png') }}'" 
-                 alt="پیش‌نمایش تصویر">
-
-            <label style="margin-top: 20px;">
-                <input type="checkbox" name="is_published" value="1" style="width: auto; height: auto;" 
-                    {{ old('is_published', $post->is_published) ? 'checked' : '' }}>
-                انتشار پست
-            </label>
-
-            <div class="btn-group">
-                <button type="submit" class="save-btn">ذخیره تغییرات</button>
-                <button type="button" class="cancel-btn" onclick="window.history.back()">لغو</button>
+    <div class="card span-2">
+        <div class="card-body form-grid">
+            <div class="field full">
+                <label for="title">عنوان مقاله</label>
+                <input type="text" class="input" id="title" name="title" value="{{ old('title', $post->title) }}" required maxlength="255">
             </div>
-        </form>
+            <div class="field full">
+                <label for="slug">اسلاگ (آدرس مقاله)</label>
+                <input type="text" class="input" id="slug" name="slug" value="{{ old('slug', $post->slug) }}">
+                <span class="hint">تغییر اسلاگ آدرس مقاله را عوض می‌کند و لینک‌های قبلی از کار می‌افتند.</span>
+            </div>
+            <div class="field full">
+                <label for="content">محتوا</label>
+                <textarea id="content" name="content" class="textarea" data-editor="ckeditor">{{ old('content', $post->content) }}</textarea>
+            </div>
+        </div>
     </div>
 
-    <script>
-        function previewImage(event) {
-            const reader = new FileReader();
-            reader.onload = function(){
-                document.getElementById('image-preview').src = reader.result;
-            };
-            reader.readAsDataURL(event.target.files[0]);
-        }
-    </script>
+    <div class="grid" style="align-content: start;">
+        <div class="card">
+            <div class="card-header">
+                <h2>انتشار</h2>
+                @if ($post->is_published)
+                    <span class="badge badge-success">منتشرشده</span>
+                @else
+                    <span class="badge badge-warning">پیش‌نویس</span>
+                @endif
+            </div>
+            <div class="card-body form-grid">
+                <label class="check full"><input type="checkbox" name="is_published" value="1" @checked(old('is_published', $post->is_published))> منتشر شود</label>
+                <div class="field full">
+                    <label for="featured_image">تصویر شاخص</label>
+                    <input type="file" class="input" id="featured_image" name="featured_image" accept="image/*" data-preview="#preview">
+                    <img id="preview" class="preview" src="{{ $post->featured_image ? asset('img/' . $post->featured_image) : '' }}" alt="">
+                </div>
+                <div class="form-actions full">
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> ذخیره تغییرات</button>
+                </div>
+            </div>
+        </div>
 
-    <script>
-        ClassicEditor
-            .create(document.querySelector('#editor'), {
-                ckfinder: {
-                    uploadUrl: "{{ route('ckeditor.upload', ['_token' => csrf_token()]) }}"
-                }
-            })
-            .catch(error => {
-                console.error(error);
-            });
-    </script>
-</body>
-</html>
+        <div class="card">
+            <div class="card-header"><h2>سئو</h2></div>
+            <div class="card-body form-grid">
+                <div class="field full">
+                    <label for="meta_title">عنوان متا</label>
+                    <input type="text" class="input" id="meta_title" name="meta_title" value="{{ old('meta_title', $post->meta_title) }}" maxlength="255">
+                </div>
+                <div class="field full">
+                    <label for="meta_description">توضیحات متا</label>
+                    <textarea id="meta_description" name="meta_description" class="textarea" rows="3" style="min-height: 90px;">{{ old('meta_description', $post->meta_description) }}</textarea>
+                </div>
+                <div class="field full">
+                    <label for="focus_keyword">کلمه کلیدی اصلی</label>
+                    <input type="text" class="input" id="focus_keyword" name="focus_keyword" value="{{ old('focus_keyword', $post->focus_keyword) }}">
+                </div>
+                <div class="field full">
+                    <label for="tags">برچسب‌ها</label>
+                    <input type="text" class="input" id="tags" name="tags" value="{{ old('tags', $post->tags) }}" placeholder="با , یا ، جدا کنید">
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+@endsection
+
+@include('AdminViews.partials.ckeditor')

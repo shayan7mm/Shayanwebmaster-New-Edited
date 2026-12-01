@@ -1,132 +1,45 @@
-<!DOCTYPE html>
-<html dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+@extends('layouts.admin')
 
-<title>مدیریت خدمات</title>
+@section('title', 'خدمات')
+@section('page-title', 'مدیریت خدمات')
+@section('page-subtitle', $services->count() . ' خدمت')
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+@section('actions')
+    <a href="{{ route('addService') }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> افزودن خدمت</a>
+@endsection
 
-<style>
-
-body{
-    background:#f5f7fb;
-}
-
-.service-img{
-    width:100px;
-    height:70px;
-    object-fit:cover;
-    border-radius:10px;
-}
-
-.card{
-    border:none;
-    border-radius:20px;
-}
-
-</style>
-
-</head>
-<body>
-
-<div class="container py-5">
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
-
-        <h2>مدیریت خدمات</h2>
-
-        <div>
-
-            <a href="{{ route('admin') }}"
-               class="btn btn-secondary">
-                بازگشت
-            </a>
-
-            <a href="{{ route('addService') }}"
-               class="btn btn-success">
-                افزودن خدمت
-            </a>
-
+@section('content')
+<div class="card">
+    @if ($services->isEmpty())
+        <div class="empty">
+            <i class="fa-solid fa-layer-group"></i>
+            هنوز خدمتی ثبت نشده است.
+            <div><a href="{{ route('addService') }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> افزودن خدمت</a></div>
         </div>
-
-    </div>
-
-    <div class="card shadow-sm">
-
-        <div class="card-body">
-
-            <table class="table table-hover align-middle">
-
+    @else
+        <div class="table-wrap">
+            <table class="table">
                 <thead>
-
-                    <tr>
-                        <th>تصویر</th>
-                        <th>عنوان</th>
-                        <th>اسلاگ</th>
-                        <th>عملیات</th>
-                    </tr>
-
+                    <tr><th>تصویر</th><th>عنوان</th><th>اسلاگ</th><th>عملیات</th></tr>
                 </thead>
-
                 <tbody>
-
-                @foreach($services as $service)
-
-                    <tr>
-
-                        <td>
-
-                            <img
-                            src="{{ asset('img/'.$service->image) }}"
-                            class="service-img">
-
-                        </td>
-
-                        <td>
-
-                            {{ $service->title }}
-
-                        </td>
-
-                        <td>
-
-                            {{ $service->slug }}
-
-                        </td>
-
-                        <td>
-
-                            <a
-                            href="{{ route('editService',$service->id) }}"
-                            class="btn btn-primary btn-sm">
-
-                                ویرایش
-
-                            </a>
-
-                            <a href="#" class="btn btn-danger btn-sm" onclick="event.preventDefault(); if (confirm('از حذف این مورد مطمئن هستید؟')) this.nextElementSibling.submit();">
-
-                                حذف
-
-                            </a><form method="POST" action="{{ route('deleteService',$service->id) }}" style="display:none">@csrf</form>
-
-                        </td>
-
-                    </tr>
-
-                @endforeach
-
+                    @foreach ($services as $service)
+                        <tr>
+                            <td><img src="{{ asset('img/' . $service->image) }}" class="thumb" alt="" loading="lazy"></td>
+                            <td><strong>{{ $service->title }}</strong></td>
+                            <td class="muted ltr">{{ $service->slug }}</td>
+                            <td>
+                                <div class="actions">
+                                    <a href="{{ route('service.show', $service->slug) }}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> مشاهده</a>
+                                    <a href="{{ route('editService', $service->id) }}" class="btn btn-secondary btn-sm"><i class="fa-solid fa-pen-to-square"></i> ویرایش</a>
+                                    @include('AdminViews.partials.delete-button', ['action' => route('deleteService', $service->id), 'confirm' => 'از حذف این خدمت مطمئن هستید؟'])
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
                 </tbody>
-
             </table>
-
         </div>
-
-    </div>
-
+    @endif
 </div>
-
-</body>
-</html>
+@endsection
