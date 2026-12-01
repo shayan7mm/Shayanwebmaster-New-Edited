@@ -251,14 +251,11 @@ body{
 
                 <td>
 
-                    <a
-                    href="{{ route('deleteNemonekar',['id'=>$nemonekar->id]) }}"
-                    class="action-btn delete-btn"
-                    onclick="return confirm('از حذف این نمونه کار مطمئن هستید؟')">
+                    <a href="#" class="action-btn delete-btn" onclick="event.preventDefault(); if (confirm('از حذف این نمونه کار مطمئن هستید؟')) this.nextElementSibling.submit();">
 
                         حذف
 
-                    </a>
+                    </a><form method="POST" action="{{ route('deleteNemonekar',['id'=>$nemonekar->id]) }}" style="display:none">@csrf</form>
 
                 </td>
 

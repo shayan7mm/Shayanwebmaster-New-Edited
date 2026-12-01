@@ -225,13 +225,11 @@ body{
 
             <td>
 
-                <a href="{{ route('deleteContact',['id'=>$contact->id]) }}"
-                   class="delete-btn"
-                   onclick="return confirm('از حذف این پیام مطمئن هستید؟')">
+                <a href="#" class="delete-btn" onclick="event.preventDefault(); if (confirm('از حذف این پیام مطمئن هستید؟')) this.nextElementSibling.submit();">
 
                     حذف
 
-                </a>
+                </a><form method="POST" action="{{ route('deleteContact',['id'=>$contact->id]) }}" style="display:none">@csrf</form>
 
             </td>
 
@@ -278,12 +276,11 @@ body{
 
         <div style="margin-top:15px;">
 
-            <a href="{{ route('deleteContact',['id'=>$contact->id]) }}"
-               class="delete-btn">
+            <a href="#" class="delete-btn" onclick="event.preventDefault(); if (confirm('از حذف این مورد مطمئن هستید؟')) this.nextElementSibling.submit();">
 
                 حذف پیام
 
-            </a>
+            </a><form method="POST" action="{{ route('deleteContact',['id'=>$contact->id]) }}" style="display:none">@csrf</form>
 
         </div>
 

@@ -87,7 +87,7 @@
                     <td>{{ $users->name }}</td>
                     <td>{{ $users->email }}</td>
                     <td>{{ \Morilog\Jalali\Jalalian::fromCarbon($users->created_at)->format('Y/m/d H:i') }}</td>
-                    <td><a class="delete-btn" href="{{ route('deleteUser' , ['id' => $users->id]) }}">حذف کاربر</a></td>
+                    <td><a href="#" class="delete-btn" onclick="event.preventDefault(); if (confirm('از حذف این مورد مطمئن هستید؟')) this.nextElementSibling.submit();">حذف کاربر</a><form method="POST" action="{{ route('deleteUser', ['id' => $users->id]) }}" style="display:none">@csrf</form></td>
                     @foreach ($second as $item)
                         @if ($users->id == $item->user_id)
                             <td>{{ $item->code }}</td>

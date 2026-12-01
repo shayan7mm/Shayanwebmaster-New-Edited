@@ -55,7 +55,7 @@
                 
                 
                 <a href="{{ route('editBlog' , ['id'=>$blog->id]) }}" class="btn btn-sm btn-edit">ویرایش</a>
-                <a href="{{ route('deleteBlog',['id'=>$blog->id]) }}" class="btn btn-sm btn-delete" >حذف</a>
+                <a href="#" class="btn btn-sm btn-delete" onclick="event.preventDefault(); if (confirm('از حذف این مورد مطمئن هستید؟')) this.nextElementSibling.submit();">حذف</a><form method="POST" action="{{ route('deleteBlog',['id'=>$blog->id]) }}" style="display:none">@csrf</form>
             </div>
         </div>
         @endforeach

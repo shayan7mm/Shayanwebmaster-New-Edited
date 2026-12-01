@@ -106,13 +106,11 @@ body{
 
                             </a>
 
-                            <a
-                            href="{{ route('deleteService',$service->id) }}"
-                            class="btn btn-danger btn-sm">
+                            <a href="#" class="btn btn-danger btn-sm" onclick="event.preventDefault(); if (confirm('از حذف این مورد مطمئن هستید؟')) this.nextElementSibling.submit();">
 
                                 حذف
 
-                            </a>
+                            </a><form method="POST" action="{{ route('deleteService',$service->id) }}" style="display:none">@csrf</form>
 
                         </td>
 

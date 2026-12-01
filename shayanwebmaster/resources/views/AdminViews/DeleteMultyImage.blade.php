@@ -37,7 +37,7 @@
              
               <td><img src="{{ asset('img/'.$multy->image) }}" width="100px" height="100px" ></td>
              
-             <td><a type="button" class="btn btn-dark" href="{{ route('deleteMulty' , ['id' => $multy->id]) }}">delete</a></td>
+             <td><a href="#" class="btn btn-dark" onclick="event.preventDefault(); if (confirm('از حذف این مورد مطمئن هستید؟')) this.nextElementSibling.submit();">delete</a><form method="POST" action="{{ route('deleteMulty', ['id' => $multy->id]) }}" style="display:none">@csrf</form></td>
             
             </tr>
            @endforeach  

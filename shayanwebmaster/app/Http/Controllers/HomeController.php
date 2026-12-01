@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\BlogPost;
 use App\Models\Comment;
-use App\Models\chat;
 use App\Models\ContactToUs;
 use App\Models\MultiImage;
 use App\Models\nemonekar;
@@ -21,7 +20,7 @@ class HomeController extends Controller
         $options = option::all();
        $nemonekars = nemonekar::orderBy('created_at', 'desc')->take(6)->get();
         $multyImages = MultiImage::all();
-        $post = BlogPost::latest()->take(3)->get();
+        $post = BlogPost::where('is_published', 1)->latest('published_at')->take(3)->get();
         $services = Service::all();
         return view('index' , ['options' => $options , 'nemonekars' => $nemonekars ,'services' => $services, 'multyImages' => $multyImages , 'post' => $post]);
     }
@@ -104,8 +103,8 @@ class HomeController extends Controller
 
     public function singleNemone($id)
     {
-        $nemone = nemonekar::find($id);
-        $multyImages = multiImage::all();
+        $nemone = nemonekar::findOrFail($id);
+        $multyImages = MultiImage::where('nemonekar_id', $nemone->id)->get();
         return view("CustomersViews.singleNemone" , compact('nemone' , 'multyImages'));
     }
 
@@ -117,57 +116,38 @@ class HomeController extends Controller
         return view('CustomersViews.blog', compact('post'));
     }
 
-   public function blogDetail($slug)
-{
-$lastPost = BlogPost::latest()->take(3)->get();
+    public function blogDetail($slug)
+    {
+        // مقاله‌های منتشرنشده برای عموم قابل مشاهده نیستند
+        $published = fn () => BlogPost::where('is_published', 1);
 
+        $post = $published()->where('slug', $slug)->firstOrFail();
 
-$post = BlogPost::where('slug', $slug)->firstOrFail();
+        $lastPost = $published()->latest('published_at')->take(3)->get();
 
-$comments = Comment::where('blog_post_id', $post->id)
-    ->where('is_approved', 1)
-    ->whereNull('parent_id')
-    ->with('replies.replies')
-    ->get();
+        $comments = Comment::where('blog_post_id', $post->id)
+            ->where('is_approved', 1)
+            ->whereNull('parent_id')
+            ->with('replies.replies')
+            ->get();
 
-$previous = BlogPost::where('id', '<', $post->id)
-    ->orderBy('id', 'desc')
-    ->first();
+        $previous = $published()->where('id', '<', $post->id)->orderBy('id', 'desc')->first()
+            ?? $published()->orderBy('id', 'desc')->first();
 
-if (!$previous) {
-    $previous = BlogPost::orderBy('id', 'desc')->first();
-}
+        $next = $published()->where('id', '>', $post->id)->orderBy('id')->first()
+            ?? $published()->orderBy('id')->first();
 
-$next = BlogPost::where('id', '>', $post->id)
-    ->orderBy('id')
-    ->first();
+        $relatedPosts = $published()->where('id', '!=', $post->id)
+            ->latest('published_at')
+            ->take(3)
+            ->get();
 
-if (!$next) {
-    $next = BlogPost::orderBy('id')
-        ->first();
-}
+        return view(
+            'CustomersViews.blogDetail',
+            compact('post', 'lastPost', 'previous', 'next', 'comments', 'relatedPosts')
+        );
+    }
 
-$relatedPosts = BlogPost::where('id', '!=', $post->id)
-    ->latest()
-    ->take(3)
-    ->get();
-
-return view(
-    'CustomersViews.blogDetail',
-    compact(
-        'post',
-        'lastPost',
-        'previous',
-        'next',
-        'comments',
-        'relatedPosts'
-    )
-);
-
-
-}
-
-    
    public function serviceShow($slug)
 {
     $service = Service::where('slug',$slug)->firstOrFail();

@@ -53,7 +53,7 @@ route::get('/logout',[logoutController::class, 'logout'])->name('logout');
 
 Route::get('/admin/contactUs', [AdminController::class,'contactUs'])->name('contactUs')->middleware(['auth' , 'auth.role.admin']);
 
-Route::get('/admin/deleteContact/{id}', [AdminController::class,'deleteContact'])->name('deleteContact')->middleware(['auth','auth.role.admin']) ;
+Route::post('/admin/deleteContact/{id}', [AdminController::class,'deleteContact'])->name('deleteContact')->middleware(['auth','auth.role.admin']) ;
 
 Route::get('/admin/editOptions/{id}', [AdminController::class,'editOptions'])->name('editOptions')->middleware(['auth','auth.role.admin']) ;
 
@@ -65,7 +65,7 @@ Route::get('/admin/addNemonekar', [AdminController::class,'addNemonekar'])->name
 
 Route::post('/admin/insertNemonekar', [AdminController::class,'insertNemonekar'])->name('insertNemonekar')->middleware(['auth','auth.role.admin']) ;
 
-Route::get('/admin/deleteNemonekar/{id}', [AdminController::class,'deleteNemonekar'])->name('deleteNemonekar')->middleware(['auth','auth.role.admin']) ;
+Route::post('/admin/deleteNemonekar/{id}', [AdminController::class,'deleteNemonekar'])->name('deleteNemonekar')->middleware(['auth','auth.role.admin']) ;
 
 Route::get('/admin/editNemonekar/{id}', [AdminController::class,'editNemonekar'])->name('editNemonekar')->middleware(['auth','auth.role.admin']) ;
 
@@ -77,7 +77,7 @@ Route::post('/admin/insertMultyImage', [MultiImageController::class,'insertMulty
 
 Route::get('/admin/DeleteMultyImage', [MultiImageController::class,'DeleteMultyImage'])->name('DeleteMultyImage')->middleware(['auth','auth.role.admin']) ;
 
-Route::get('/admin/deleteMulty/{id}', [MultiImageController::class,'deleteMulty'])->name('deleteMulty')->middleware(['auth','auth.role.admin']) ;
+Route::post('/admin/deleteMulty/{id}', [MultiImageController::class,'deleteMulty'])->name('deleteMulty')->middleware(['auth','auth.role.admin']) ;
 
 Route::get('/admin/services', [AdminController::class,'services'])
     ->name('services')
@@ -99,7 +99,7 @@ Route::post('/admin/updateService', [AdminController::class,'updateService'])
     ->name('updateService')
     ->middleware(['auth','auth.role.admin']);
 
-Route::get('/admin/deleteService/{id}', [AdminController::class,'deleteService'])
+Route::post('/admin/deleteService/{id}', [AdminController::class,'deleteService'])
     ->name('deleteService')
     ->middleware(['auth','auth.role.admin']);
     
@@ -121,18 +121,18 @@ Route::get('/answersPannel', [CustomersController::class,'answersPannel'])->name
 
 
 Route::POST('/sabtSefaresh', [HomeController::class,'sabtSefaresh'])->name('sabtSefaresh');
-Route::get('/admin/deleteSefaresh/{id}', [AdminController::class,'deleteSefaresh'])->name('deleteSefaresh')->middleware(['auth','auth.role.admin']) ;
+Route::post('/admin/deleteSefaresh/{id}', [AdminController::class,'deleteSefaresh'])->name('deleteSefaresh')->middleware(['auth','auth.role.admin']) ;
 
 
 Route::get('/admin/users', [AdminController::class,'users'])->name('users')->middleware(['auth','auth.role.admin']) ;
-Route::get('/admin/deleteUser/{id}', [AdminController::class,'deleteUser'])->name('deleteUser')->middleware(['auth','auth.role.admin']) ;
+Route::post('/admin/deleteUser/{id}', [AdminController::class,'deleteUser'])->name('deleteUser')->middleware(['auth','auth.role.admin']) ;
 
 Route::get('/admin/answersAdmin', [AdminController::class,'adminAnswers'])->name('adminAnswers')->middleware(['auth','auth.role.admin']) ;
 
 
 
 Route::get('/admin/answerToClient/{id}', [AdminController::class,'answerToClient'])->name('answerToClient')->middleware(['auth','auth.role.admin']) ;
-Route::get('/admin/DeleteAnswersToClient/{id}', [AdminController::class,'DeleteAnswersToClient'])->name('DeleteAnswersToClient')->middleware(['auth','auth.role.admin']) ;
+Route::post('/admin/DeleteAnswersToClient/{id}', [AdminController::class,'DeleteAnswersToClient'])->name('DeleteAnswersToClient')->middleware(['auth','auth.role.admin']) ;
 
 
 Route::post('/admin/answerToClient/insertAnswer', [AdminController::class,'insertAnswer'])->name('insertAnswer')->middleware(['auth','auth.role.admin']) ;
@@ -153,7 +153,7 @@ Route::get('/admin/blogs', [BlogPostController::class,'blogs'])->name('blogs')->
 Route::get('/admin/editBlog/{id}', [BlogPostController::class,'editBlog'])->name('editBlog')->middleware(['auth','auth.role.admin']) ;
 
 Route::get('/blog/{slug}', [BlogPostController::class, 'show'])->name('blog.show')->middleware(['auth','auth.role.admin']) ;
-Route::get('/admin/deleteBlog/{id}', [BlogPostController::class,'deleteBlog'])->name('deleteBlog')->middleware(['auth','auth.role.admin']) ;
+Route::post('/admin/deleteBlog/{id}', [BlogPostController::class,'deleteBlog'])->name('deleteBlog')->middleware(['auth','auth.role.admin']) ;
 Route::post('/admin/updateBlog', [BlogPostController::class,'updateBlog'])->name('updateBlog')->middleware(['auth','auth.role.admin']) ;
 Route::get('/blog/tag/{tag}', [BlogPostController::class, 'filterByTag'])->name('blog.tag');
 
@@ -162,12 +162,9 @@ Route::get('/blog/tag/{tag}', [BlogPostController::class, 'filterByTag'])->name(
 Route::POST('/blogDetail/insertComment', [CommentController::class,'insertComment'])->name('insertComment');
 
 Route::get('/allcomments', [CommentController::class,'allcomments'])->name('allcomments')->middleware(['auth','auth.role.admin']) ;
-Route::get('/admin/DeleteComment/{id}', [CommentController::class,'DeleteComment'])->name('DeleteComment')->middleware(['auth','auth.role.admin']) ;
+Route::post('/admin/DeleteComment/{id}', [CommentController::class,'DeleteComment'])->name('DeleteComment')->middleware(['auth','auth.role.admin']) ;
 Route::post('/blogDetail/approvedComment', [CommentController::class,'approvedComment'])->name('approvedComment')->middleware(['auth','auth.role.admin']) ;
 
-Route::get('/chat', [HomeController::class,'chat'])->name('chat')->middleware('auth','auth.role.admin');
-Route::POST('/chat/insertChat', [HomeController::class,'insertChat'])->name('insertChat')->middleware('auth','auth.role.admin');
-Route::get('/chat/DeleteChat/{id}', [HomeController::class,'DeleteChat'])->name('DeleteChat')->middleware(['auth','auth.role.admin']) ;
 
 
 
@@ -175,4 +172,4 @@ Route::get('/chat/DeleteChat/{id}', [HomeController::class,'DeleteChat'])->name(
 
 
 /*--------------------------------CKeditor Routes-------------------------------*/
-route::post('/upload',[BlogPostController::class, 'upload'])->name('ckeditor.upload');
+Route::post('/upload', [BlogPostController::class, 'upload'])->name('ckeditor.upload')->middleware(['auth', 'auth.role.admin']);

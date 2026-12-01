@@ -6,16 +6,19 @@ use App\Models\BlogPost;
 use App\Models\Comment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class CommentController extends Controller
 {
     
         public function insertComment(Request $request)
         {
-            {   $request -> validate([
-                'content' => 'required' ,
-                'name' => 'required' ,
-                'email' => 'required','email',
+            {   $request->validate([
+                'name' => 'required|string|max:100',
+                'email' => 'required|email|max:255',
+                'content' => 'required|string|max:5000',
+                'blog_post_id' => ['required', Rule::exists('blog_posts', 'id')->where('is_published', 1)],
+                'parent_id' => ['nullable', Rule::exists('comments', 'id')->where('blog_post_id', $request->input('blog_post_id'))],
             ]);
                 $comment =new Comment();
                 $comment->name = $request->input('name');

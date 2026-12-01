@@ -254,12 +254,11 @@ body{
 
                     <td>
 
-                        <a href="{{ route('deleteSefaresh',['id'=>$item->id]) }}"
-                           class="delete-btn">
+                        <a href="#" class="delete-btn" onclick="event.preventDefault(); if (confirm('از حذف این مورد مطمئن هستید؟')) this.nextElementSibling.submit();">
 
                             حذف
 
-                        </a>
+                        </a><form method="POST" action="{{ route('deleteSefaresh',['id'=>$item->id]) }}" style="display:none">@csrf</form>
 
                     </td>
 
@@ -300,12 +299,11 @@ body{
                 {{ $item->describtion }}
             </div>
 
-            <a href="{{ route('deleteSefaresh',['id'=>$item->id]) }}"
-               class="delete-btn">
+            <a href="#" class="delete-btn" onclick="event.preventDefault(); if (confirm('از حذف این مورد مطمئن هستید؟')) this.nextElementSibling.submit();">
 
                 حذف سفارش
 
-            </a>
+            </a><form method="POST" action="{{ route('deleteSefaresh',['id'=>$item->id]) }}" style="display:none">@csrf</form>
 
         </div>
 

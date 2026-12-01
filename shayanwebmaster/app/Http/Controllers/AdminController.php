@@ -30,33 +30,35 @@ class AdminController extends Controller
 
     public function deleteContact($id)
     {
-        ContactToUs::find($id)->delete();
+        ContactToUs::findOrFail($id)->delete();
         return redirect(route('contactUs')); 
 
     }
 
     public function editOptions($id)
     {
-       $options = option::find($id);
+       $options = option::findOrFail($id);
         return view("AdminViews.editOptions" , ['options' => $options]);
     }
 
     public function updateOptions(Request $request)
     {
+        $request->validate([
+            'profileImage' => 'nullable|' . self::IMAGE_RULES,
+            'secondImage' => 'nullable|' . self::IMAGE_RULES,
+        ]);
 
         $options = option::findOrFail($request->id);
 
        
         if($request->profileImage)
         {
-        $path = time() .'-'. $request->profileImage->getClientOriginalName();
-        $request->profileImage->move(('img'),$path); 
+        $path = $this->storeUploadedImage($request->file('profileImage')); 
         $options->profileImage = $path;
         }
         if($request->secondImage)
         {
-        $path = time() .'-'. $request->secondImage->getClientOriginalName();
-        $request->secondImage->move(('img'),$path); 
+        $path = $this->storeUploadedImage($request->file('secondImage')); 
         $options->secondImage = $path;
         }
 
@@ -94,12 +96,12 @@ class AdminController extends Controller
 
     public function insertNemonekar(Request $request)
     {   $request -> validate([
-        'title' => 'required|string|min:3'
+        'title' => 'required|string|min:3',
+        'image' => 'required|' . self::IMAGE_RULES,
     ]);
         $title = $request->input('title');
         $describtion = $request->input('describtion');
-        $image = time() .'-'. $request->file('image')->getClientOriginalName();
-        $request->file('image')->move(('img'), $image);
+        $image = $this->storeUploadedImage($request->file('image'));
         
         $nemonekars = new nemonekar();
         $nemonekars->title=$title;
@@ -115,7 +117,7 @@ class AdminController extends Controller
 
     public function deleteNemonekar($id)
     {
-        $nemonekars = nemonekar::find($id);
+        $nemonekars = nemonekar::findOrFail($id);
         $img = 'img/'.$nemonekars->image;
         if(file_exists($img))
         {
@@ -128,7 +130,7 @@ class AdminController extends Controller
     
     public function editNemonekar($id)
     {
-       $nemonekars = nemonekar::find($id);
+       $nemonekars = nemonekar::findOrFail($id);
        $services = Service::all();
 
 return view(
@@ -142,6 +144,9 @@ return view(
 
     public function updateNemonekar(Request $request)
     {
+        $request->validate([
+            'image' => 'nullable|' . self::IMAGE_RULES,
+        ]);
 
         $nemonekars = nemonekar::findOrFail($request->id);
 
@@ -157,8 +162,7 @@ return view(
             {
             unlink($img);
             }
-        $path = time() .'-'. $request->image->getClientOriginalName();
-        $request->image->move(('img'),$path); 
+        $path = $this->storeUploadedImage($request->file('image')); 
         $nemonekars->image = $path;
         }
         
@@ -177,7 +181,7 @@ return view(
     
     public function deleteSefaresh($id)
     {
-        sefaresh::find($id)->delete();
+        sefaresh::findOrFail($id)->delete();
         return redirect(route('orders')); 
     }
 
@@ -193,7 +197,7 @@ return view(
     
     public function deleteUser($id)
     {
-        User::find($id)->delete();
+        User::findOrFail($id)->delete();
         return redirect(route('users')); 
     }
    
@@ -214,7 +218,7 @@ return view(
     public function answerToClient($id)
     {
 
-        $question = Question::find($id);
+        $question = Question::findOrFail($id);
         
         return view("AdminViews.AnswerToClient" , ['question' => $question ]);
     }
@@ -222,7 +226,7 @@ return view(
     public function DeleteAnswersToClient($id)
     {
 
-        Question::find($id)->delete();
+        Question::findOrFail($id)->delete();
         return redirect(route('adminAnswers'));
     }
 
@@ -263,13 +267,10 @@ public function insertService(Request $request)
 {
     $request->validate([
         'title' => 'required|min:3',
-        'image' => 'required|image'
+        'image' => 'required|' . self::IMAGE_RULES
     ]);
 
-    $image = time() . '-' .
-        $request->file('image')->getClientOriginalName();
-
-    $request->file('image')->move('img', $image);
+    $image = $this->storeUploadedImage($request->file('image'));
 
     Service::create([
         'title' => $request->title,
@@ -312,6 +313,9 @@ public function editService($id)
 
 public function updateService(Request $request)
 {
+        $request->validate([
+            'image' => 'nullable|' . self::IMAGE_RULES,
+        ]);
     $service = Service::findOrFail($request->id);
 
     $service->title = $request->title;
@@ -328,10 +332,7 @@ public function updateService(Request $request)
             unlink($old);
         }
 
-        $image = time() . '-' .
-            $request->file('image')->getClientOriginalName();
-
-        $request->file('image')->move('img',$image);
+        $image = $this->storeUploadedImage($request->file('image'));
 
         $service->image = $image;
     }

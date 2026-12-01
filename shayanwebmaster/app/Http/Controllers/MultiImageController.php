@@ -16,11 +16,11 @@ class MultiImageController extends Controller
 
     public function insertMultyImage(Request $request)
     {   $request -> validate([
-        'image' => 'required'
+        'image' => 'required|' . self::IMAGE_RULES,
+        'nemonekar_id' => 'nullable|exists:nemonekars,id',
     ]);
         $alt_image = $request->input('alt_image');
-        $image = time() .'-'. $request->file('image')->getClientOriginalName();
-        $request->file('image')->move(('img'), $image);
+        $image = $this->storeUploadedImage($request->file('image'));
         $nemonekar_id= $request->input('nemonekar_id');
         
         $multyImages = new MultiImage();
@@ -42,7 +42,7 @@ class MultiImageController extends Controller
 
     public function deleteMulty($id)
     {
-        $multy = MultiImage::find($id);
+        $multy = MultiImage::findOrFail($id);
 
         $img = ('img/'.$multy->image);
         if(file_exists($img))

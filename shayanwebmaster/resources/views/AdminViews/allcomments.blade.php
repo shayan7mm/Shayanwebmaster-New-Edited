@@ -287,12 +287,11 @@ body{
 
                 <td>
 
-                    <a href="{{ route('DeleteComment',['id'=>$item->id]) }}"
-                       class="delete-btn">
+                    <a href="#" class="delete-btn" onclick="event.preventDefault(); if (confirm('از حذف این مورد مطمئن هستید؟')) this.nextElementSibling.submit();">
 
                         حذف
 
-                    </a>
+                    </a><form method="POST" action="{{ route('DeleteComment',['id'=>$item->id]) }}" style="display:none">@csrf</form>
 
                 </td>
 
@@ -339,12 +338,11 @@ body{
 
             <div style="margin-top:15px;">
 
-                <a href="{{ route('DeleteComment',['id'=>$item->id]) }}"
-                   class="delete-btn">
+                <a href="#" class="delete-btn" onclick="event.preventDefault(); if (confirm('از حذف این مورد مطمئن هستید؟')) this.nextElementSibling.submit();">
 
                     حذف کامنت
 
-                </a>
+                </a><form method="POST" action="{{ route('DeleteComment',['id'=>$item->id]) }}" style="display:none">@csrf</form>
 
             </div>
 

@@ -84,9 +84,10 @@ class CustomersController extends Controller
 
         public function profile()
         {
-            $question = Question::all();
-            $secondUser = SecondUser::all();
-            return view('CustomersViews.profile' , ['question' => $question] , ['secondUser' => $secondUser]);
+            // فقط اطلاعات همین کاربر خوانده می‌شود
+            $question = Question::where('user_id', Auth::id())->get();
+            $secondUser = SecondUser::where('user_id', Auth::id())->get();
+            return view('CustomersViews.profile', ['question' => $question, 'secondUser' => $secondUser]);
         }
 
    
@@ -130,8 +131,14 @@ class CustomersController extends Controller
 
     public function answersPannel()
     {
-        $question = Question::where('user_id','=',Auth::user()->id)->first();
-        $answers =answers::all();
+        $question = Question::where('user_id', Auth::id())->first();
+
+        // کاربری که هنوز پرسشنامه را پر نکرده به صفحه پرسشنامه هدایت می‌شود
+        if (!$question) {
+            return redirect()->route('question')->with('success', 'ابتدا پرسشنامه تحلیل کسب و کار را تکمیل کنید');
+        }
+
+        $answers = answers::where('question_id', $question->id)->get();
        
         return view('CustomersViews.answersPannel' , ['question' => $question , 'answers' => $answers] );
     }

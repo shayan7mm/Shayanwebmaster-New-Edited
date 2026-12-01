@@ -267,11 +267,9 @@ tbody tr:hover{
                         </td>
 
                         <td>
-                            <a href="{{ route('DeleteAnswersToClient',['id'=>$item->id]) }}"
-                               class="btn-action btn-delete"
-                               onclick="return confirm('از حذف این مورد مطمئن هستید؟')">
+                            <a href="#" class="btn-action btn-delete" onclick="event.preventDefault(); if (confirm('از حذف این مورد مطمئن هستید؟')) this.nextElementSibling.submit();">
                                 حذف
-                            </a>
+                            </a><form method="POST" action="{{ route('DeleteAnswersToClient',['id'=>$item->id]) }}" style="display:none">@csrf</form>
                         </td>
 
                     </tr>
@@ -342,11 +340,9 @@ tbody tr:hover{
                             پاسخ
                         </a>
 
-                        <a href="{{ route('DeleteAnswersToClient',['id'=>$item->id]) }}"
-                           class="btn-action btn-delete"
-                           onclick="return confirm('از حذف این مورد مطمئن هستید؟')">
+                        <a href="#" class="btn-action btn-delete" onclick="event.preventDefault(); if (confirm('از حذف این مورد مطمئن هستید؟')) this.nextElementSibling.submit();">
                             حذف
-                        </a>
+                        </a><form method="POST" action="{{ route('DeleteAnswersToClient',['id'=>$item->id]) }}" style="display:none">@csrf</form>
 
                     </div>
 
